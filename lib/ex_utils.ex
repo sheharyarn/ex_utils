@@ -31,7 +31,7 @@ defmodule ExUtils do
   Utils.Maps.empty?(%{})                 # => true
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "2.0.0"
   defmacro __using__(opts) do
     target = Keyword.fetch!(opts, :for)
     expanded = Macro.expand(target, __CALLER__)

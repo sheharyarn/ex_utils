@@ -3,9 +3,16 @@ Changelog
 
 
 
-Unreleased
-----------
+[v2.0.0] - 2026-12-01
+---------------------
 
+- [Breaking] Remove `ExUtils.methods/1`, `ExUtils.functions/1`, and
+  `ExUtils.Modules.methods/1`. Use `ExUtils.Modules.functions/1`.
+- [Breaking] Remove `ExUtils.has_method?/2` and `ExUtils.Modules.has_method?/2`.
+  Use `ExUtils.Modules.has_function?/2`.
+- [Breaking] Remove `ExUtils.Maps.atomize_keys/1` and `ExUtils.Maps.symbolize_keys/1,2`.
+  Use `ExUtils.Maps.atomize_keys/2,3` with an explicit list of allowed keys or `:all`.
+- [New] Add `use ExUtils, for: ...` to extend ExUtils modules with your own helpers.
 - [Fix] Correct the return typespec for `ExUtils.Keywords.to_map/1`.
 - [Fix] Include both bounds in `ExUtils.Random.integer/2` and allow equal bounds.
 
