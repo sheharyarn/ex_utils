@@ -187,12 +187,6 @@ defmodule ExUtils.Maps do
   # sobelow_skip ["DOS.StringToAtom"]
   defp to_unsafe_atom(string), do: String.to_atom(string)
 
-  @deprecated "Use ExUtils.Maps.atomize_keys/3 instead"
-  def atomize_keys(%{} = map), do: atomize_keys(map, :all, deep: false)
-
-  @deprecated "Use ExUtils.Maps.atomize_keys/3 instead"
-  def symbolize_keys(map, opts \\ []), do: atomize_keys(map, :all, opts)
-
   @doc """
   Converts the given map keys to strings.
 

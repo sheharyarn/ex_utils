@@ -59,9 +59,6 @@ defmodule ExUtils.Modules do
     module.__info__(:functions)
   end
 
-  @deprecated "Use ExUtils.Modules.functions/1 instead"
-  defdelegate methods(module), to: __MODULE__, as: :functions
-
   @doc """
   Checks if a Module exports a specific function.
 
@@ -90,7 +87,4 @@ defmodule ExUtils.Modules do
   def has_function?(module, {name, arity}) when is_atom(name) and is_integer(arity) do
     :erlang.function_exported(module, name, arity)
   end
-
-  @deprecated "Use ExUtils.Modules.has_function?/2 instead"
-  defdelegate has_method?(module, function), to: __MODULE__, as: :has_function?
 end
