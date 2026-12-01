@@ -1,91 +1,122 @@
 Changelog
 =========
 
-All changes to this project are documented in this file.
 
-## [Unreleased]
 
-### Added
+Unreleased
+----------
 
-- Added Dialyzer to `mix quality` and CI, with the Dialyzer PLT cached in CI.
-- Added `mix hex.audit` and `mix deps.unlock --check-unused` to
-  `mix quality`, to catch retired or vulnerable dependencies and stale
-  `mix.lock` entries.
+- [Fix] Correct the return typespec for `ExUtils.Keywords.to_map/1`.
+- [Fix] Include both bounds in `ExUtils.Random.integer/2` and allow equal bounds.
 
-### Fixed
 
-- Fixed the typespec of `ExUtils.Keywords.to_map/1`, which referenced the
-  nonexistent `Map.t/0` type.
-- Fixed `ExUtils.Random.integer/2` never returning `min`. Both bounds are now
-  included, and `min` may equal `max`.
 
-## [v1.0.0] - 2026-11-03
+[v1.0.1] - 2026-11-15
+---------------------
 
-### Breaking changes
+- [Update] Support Decimal 2.x and 3.x.
 
-- Increased the minimum supported Elixir version from 1.3 to 1.14.
-- Renamed the original singular modules:
-  - `ExUtils.Keyword` to `ExUtils.Keywords`.
-  - `ExUtils.Map` to `ExUtils.Maps`.
-  - `ExUtils.Module` to `ExUtils.Modules`.
-- Replaced `ExUtils.Integer.to_filesize/2` with
-  `ExUtils.Files.format_size/2`. Byte values now use the shorter `"B"` suffix
-  instead of `"Bytes"`.
-- Moved the generic `is_struct?/1` and `is_pure_map?/1` helpers from
-  `ExUtils` to `ExUtils.Terms`.
-- Changed `ExUtils.Maps.atomize_keys` to require an explicit list of allowed
-  atom keys or `:all`, helping callers avoid creating arbitrary atoms from
-  untrusted input.
 
-### Added
 
-- Added `ExUtils.Configs` for application configuration access and loading
-  configuration from `priv` files.
-- Added `ExUtils.Ecto.Changesets` with helpers for default changes, immutable
-  fields, change diffs, and schema source detection.
-- Added `ExUtils.Ecto.Fragments` with helpers for PostgreSQL `CASE`,
-  `GREATEST`, `ROUND`, `FLOOR`, and `CEIL` fragments.
-- Added `ExUtils.Files.format_size/2` for human-readable byte sizes.
-- Added `ExUtils.Lists.compact/1` and `replace/3`.
-- Added `ExUtils.Maps` helpers for struct conversion, nested-map flattening,
-  key conversion, blank-value removal, and conditional insertion.
-- Added `ExUtils.Modules.exists?/1`, function inspection helpers, and the
-  `ExUtils.Modules.Extend` macro.
-- Added `ExUtils.Numbers` with numeric guards, Decimal conversion, float and
-  integer conversion, bang variants, and truncation. This module is available
-  when the optional `decimal` dependency is installed.
-- Added `ExUtils.Random` helpers for booleans, bounded integers, and strings.
-- Added `ExUtils.Runner` for background and parallel task execution.
-- Added `ExUtils.Terms.blank?/1` and `present?/1`.
-- Added `ExUtils.Typespecs.from_list/1` for generating union types from static
-  values.
-- Added `ExUtils.URLs` helpers for query merging, encoding normalization, URL
-  extraction, and validation.
-- Added optional `ecto` and `decimal` dependencies.
-- Added OTP application configuration through the `:otp_app` environment key.
+[v1.0.0] - 2026-11-03
+---------------------
 
-### Changed
+- [Breaking] Require Elixir 1.14 or newer.
+- [Breaking] Rename `ExUtils.Keyword`, `ExUtils.Map`, and `ExUtils.Module` to
+  `ExUtils.Keywords`, `ExUtils.Maps`, and `ExUtils.Modules`.
+- [Breaking] Replace `ExUtils.Integer.to_filesize/2` with `ExUtils.Files.format_size/2`.
+  Use `B` as the byte suffix.
+- [Breaking] Move `is_struct?/1` and `is_pure_map?/1` from `ExUtils` to `ExUtils.Terms`.
+- [New] Add `ExUtils.Configs` to read application config and load files from `priv`.
+- [New] Add changeset and PostgreSQL fragment helpers for Ecto.
+- [New] Add `ExUtils.Lists.compact/1` and `replace/3`.
+- [New] Add map helpers for converting structs and keys, flattening nested maps,
+  dropping blank values, and conditionally inserting values.
+- [New] Add module inspection helpers and `ExUtils.Modules.Extend`.
+- [New] Add numeric guards and conversion helpers in `ExUtils.Numbers`.
+- [New] Add `ExUtils.Random` helpers for booleans, bounded integers, and strings.
+- [New] Add `ExUtils.Runner` for background and parallel tasks.
+- [New] Add `ExUtils.Terms.blank?/1` and `present?/1`.
+- [New] Add `ExUtils.Typespecs.from_list/1` to build union types from literals.
+- [New] Add `ExUtils.URLs` helpers for merging queries, normalizing encoding,
+  extracting URLs, and validating them.
+- [New] Add the `:otp_app` config option.
+- [Update] Deprecate the old module inspection functions. Use
+  `ExUtils.Modules.functions/1` and `has_function?/2`.
+- [Update] Deprecate `ExUtils.Maps.atomize_keys/1` and `symbolize_keys/1,2`.
+  Pass allowed keys or `:all` to `atomize_keys/2,3`.
 
-- Migrated project configuration from `Mix.Config` to `Config`.
-- Added `:crypto` and `:logger` to the application's extra applications.
-- Expanded documentation with consistent IEx examples and substantially
-  increased automated test coverage.
-- Added formatter configuration and Sobelow-based quality checks.
 
-### Deprecated
 
-- Deprecated `ExUtils.methods/1`, `ExUtils.functions/1`, and
-  `ExUtils.has_method?/2` in favor of the corresponding `ExUtils.Modules`
-  functions.
-- Deprecated `ExUtils.Modules.methods/1` and `has_method?/2` in favor of
-  `functions/1` and `has_function?/2`.
-- Deprecated `ExUtils.Maps.atomize_keys/1` and `symbolize_keys/2` in favor of
-  `atomize_keys/3` with explicit keys.
+[v0.1.7] - 2017-06-02
+---------------------
 
-### Removed
+- [Breaking] Convert only top-level keys by default in `ExUtils.Map.atomize_keys/1,2` and its alias `symbolize_keys/1,2`.
+  Use `deep: true` to convert nested keys. This replaces the `:recursive` option.
 
-- Removed the old `ExUtils.Integer`, `ExUtils.Keyword`, `ExUtils.Map`, and
-  `ExUtils.Module` modules after their replacements were introduced.
-- Removed the Travis CI configuration.
 
+
+[v0.1.6] - 2017-04-15
+---------------------
+
+- [Breaking] Require Elixir 1.3 or newer.
+- [New] Add `ExUtils.Integer.to_filesize/1,2` to format byte sizes with an optional `:precision` setting.
+
+
+
+[v0.1.5] - 2016-12-26
+---------------------
+
+- [New] Add `ExUtils.Module.name/1` to return a module name without the `Elixir` prefix.
+
+
+
+[v0.1.4] - 2016-10-25
+---------------------
+
+- [New] Add `ExUtils.Keyword.to_map/1`.
+
+
+
+[v0.1.3] - 2016-10-23
+---------------------
+
+- [New] Add `ExUtils.Module.methods/1` and its alias `functions/1` to list a module's functions and arities.
+- [Fix] Make `has_method?/2` handle functions with multiple arities.
+- [Change] Move `has_method?/2` to `ExUtils.Module` and keep it available through `ExUtils`.
+
+
+
+[v0.1.2] - 2016-10-13
+---------------------
+
+- [New] Add `ExUtils.has_method?/2` to check if a module exports a function.
+
+
+
+[v0.1.1] - 2016-10-12
+---------------------
+
+- [New] Add `ExUtils.is_struct?/1` and `is_pure_map?/1`.
+- [Fix] Preserve non-string map keys in `ExUtils.Map.atomize_keys/1,2`.
+
+
+
+[v0.1.0] - 2016-10-10
+---------------------
+
+- First release of ExUtils. Convert string map keys to atoms with `ExUtils.Map.atomize_keys/1,2` or `symbolize_keys/1,2`.
+
+
+
+[v2.0.0]: https://github.com/sheharyarn/ex_utils/compare/v1.0.1...v2.0.0
+[v1.0.1]: https://github.com/sheharyarn/ex_utils/compare/v1.0.0...v1.0.1
 [v1.0.0]: https://github.com/sheharyarn/ex_utils/compare/v0.1.7...v1.0.0
+[v0.1.7]: https://github.com/sheharyarn/ex_utils/compare/v0.1.6...v0.1.7
+[v0.1.6]: https://github.com/sheharyarn/ex_utils/compare/v0.1.5...v0.1.6
+[v0.1.5]: https://github.com/sheharyarn/ex_utils/compare/v0.1.4...v0.1.5
+[v0.1.4]: https://github.com/sheharyarn/ex_utils/compare/v0.1.3...v0.1.4
+[v0.1.3]: https://github.com/sheharyarn/ex_utils/compare/v0.1.2...v0.1.3
+[v0.1.2]: https://github.com/sheharyarn/ex_utils/compare/v0.1.1...v0.1.2
+[v0.1.1]: https://github.com/sheharyarn/ex_utils/compare/v0.1.0...v0.1.1
+[v0.1.0]: https://github.com/sheharyarn/ex_utils/releases/tag/v0.1.0
