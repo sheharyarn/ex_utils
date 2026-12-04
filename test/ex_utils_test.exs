@@ -17,6 +17,10 @@ defmodule ExUtils.Tests do
     use ExUtils, for: ListHelpers
   end
 
+  defmodule Filtered do
+    use ExUtils, for: Lists, except: [replace: 3]
+  end
+
   describe "__using__/1" do
     test "delegates functions from a module named relative to ExUtils" do
       assert Utils.Lists.compact([1, nil, 2]) == [1, 2]
@@ -33,6 +37,12 @@ defmodule ExUtils.Tests do
 
     test "resolves aliases from the caller" do
       assert Aliased.compact([1, nil, 2]) == [1, 2]
+    end
+
+    test "forwards function selectors to the extension" do
+      assert Filtered.compact([1, nil, 2]) == [1, 2]
+      assert function_exported?(Filtered, :replace, 2)
+      refute function_exported?(Filtered, :replace, 3)
     end
   end
 end

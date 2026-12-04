@@ -10,6 +10,14 @@ defmodule ExUtils do
   pre-built helpers where possible. This also allows you to override and
   customize behaviors according to your needs.
 
+  ## Options
+
+  - `:for` - ExUtils namespaced modules to extend (required).
+  - `:only` - A keyword list of function names and arities to export.
+  - `:except` - A keyword list of function names and arities not to export.
+
+  Passing both `:only` and `:except` together will raise an error.
+
   ## Examples
 
   To use this, call `use ExUtils, for: ...` with the module you want to
@@ -30,6 +38,18 @@ defmodule ExUtils do
   Utils.Maps.maybe_put(%{}, :name, "Ada") # => %{name: "Ada"}
   Utils.Maps.empty?(%{})                 # => true
   ```
+
+  You may also optionally pass `:only` or `:except` to choose which functions
+  to include from ExUtils:
+
+  ```elixir
+  defmodule Utils.Mixed do
+    use ExUtils, for: Terms, only: [present?: 1]
+    use ExUtils, for: Numbers, except: [trunc: 1]
+  end
+  ```
+  Use either `:only` or `:except` with a keyword list of function names and
+  arities, as in `ExUtils.Modules.Extend`.
   """
   @doc since: "2.0.0"
   defmacro __using__(opts) do
@@ -49,8 +69,10 @@ defmodule ExUtils do
           expanded
       end
 
+    extend_opts = [from: module] ++ Keyword.take(opts, [:only, :except])
+
     quote do
-      use ExUtils.Modules.Extend, from: unquote(module)
+      use ExUtils.Modules.Extend, unquote(extend_opts)
     end
   end
 end
