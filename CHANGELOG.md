@@ -3,6 +3,13 @@ Changelog
 
 
 
+Unreleased
+----------
+
+- [New] Forward public macros and guards in `use ExUtils` and `ExUtils.Modules.Extend`, with `:only` and `:except` support.
+
+
+
 [v2.1.0] - 2026-12-04
 ---------------------
 

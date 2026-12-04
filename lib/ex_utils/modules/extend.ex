@@ -1,25 +1,25 @@
 defmodule ExUtils.Modules.Extend do
   @moduledoc """
-  Allows extending a module by delegating its public functions.
+  Extends a module by forwarding its public functions, macros and guards.
   """
 
   alias ExUtils.Modules
 
   @doc """
-  Extend a module by delegating all of its functions.
+  Extend a module by delegating all of its functions, macros and guards.
 
-  For a given module, delegate all of that module's functions in the
-  caller module. By default, this is equivalent to calling
-  `Kernel.defdelegate/2` for every public function of that module
-  (when not using the additional options below).
+  Forwards a module's public functions, macros, and guards to the caller.
+  This is equivalnt to calling `defdelegate/2` for all public functions
+  and redefining macros and guards in the caller function.
+
+  To call the forwarded macros or guards from another module, `require`
+  or `import` the extending module.
 
   ## Options
 
   - `:from` - The module to extend (required).
-  - `:only` - A keyword list of function names and arities to delegate, such as
-    `[get: 2]`.
-  - `:except` - A keyword list of function names and arities to skip, such as
-    `[get: 3]`.
+  - `:only` - A keyword list of names and arities to forward, such as `[get: 2]`.
+  - `:except` - A keyword list of names and arities to skip, such as `[get: 3]`.
 
   Passing both `:only` and `:except` together will raise an error.
 
@@ -47,8 +47,8 @@ defmodule ExUtils.Modules.Extend do
   `MyMap.equal?(m1, m2)` but also all other `Map` functions, such
   as `MyMap.get/2`, `MyMap.drop/2`, etc.
 
-  You may also optionally pass `:only` or `:except` to choose which functions
-  to delegate:
+  You may optionally pass `:only` or `:except` to select functions, macros, and
+  guards to delegate.
 
   ```elixir
   defmodule MyList do
@@ -64,21 +64,33 @@ defmodule ExUtils.Modules.Extend do
       raise(ArgumentError, "cannot extend unknown module: #{inspect(module)}")
     end
 
-    functions =
-      module
-      |> Modules.functions()
-      |> select_functions(opts)
+    macros = module.__info__(:macros)
+    exports = select_exports(Modules.functions(module) ++ macros, opts)
 
-    Enum.map(functions, fn {name, arity} ->
-      args = Enum.map(1..arity//1, &{:"arg#{&1}", [], __MODULE__})
+    Enum.map(exports, fn {name, arity} = export ->
+      args = Macro.generate_arguments(arity, __MODULE__)
 
-      quote do
-        defdelegate unquote(name)(unquote_splicing(args)), to: unquote(module)
+      if export in macros do
+        {name, _arity} = export
+        call = {name, [], Enum.map(args, &{:unquote, [], [&1]})}
+        body = {:quote, [], [[do: call]]}
+
+        quote do
+          defmacro unquote(name)(unquote_splicing(args)) do
+            import Kernel, except: unquote([export]), warn: false
+            import unquote(module), only: unquote([export]), warn: false
+            unquote(body)
+          end
+        end
+      else
+        quote do
+          defdelegate unquote(name)(unquote_splicing(args)), to: unquote(module)
+        end
       end
     end)
   end
 
-  defp select_functions(functions, opts) do
+  defp select_exports(exports, opts) do
     case {Keyword.fetch(opts, :only), Keyword.fetch(opts, :except)} do
       {{:ok, _}, {:ok, _}} ->
         raise ArgumentError, ":only and :except cannot be combined"
@@ -86,24 +98,24 @@ defmodule ExUtils.Modules.Extend do
       {{:ok, only}, :error} ->
         validate_selector!(:only, only)
 
-        case Enum.reject(only, &(&1 in functions)) do
-          [] -> Enum.filter(functions, &(&1 in only))
-          missing -> raise ArgumentError, "cannot delegate undefined or private functions: #{inspect(missing)}"
+        case Enum.reject(only, &(&1 in exports)) do
+          [] -> Enum.filter(exports, &(&1 in only))
+          missing -> raise ArgumentError, "cannot forward undefined or private functions or macros: #{inspect(missing)}"
         end
 
       {:error, {:ok, except}} ->
         validate_selector!(:except, except)
-        functions -- except
+        exports -- except
 
       {:error, :error} ->
-        functions
+        exports
     end
   end
 
   defp validate_selector!(option, selector) do
     unless Keyword.keyword?(selector) and
              Enum.all?(selector, fn {_name, arity} -> is_integer(arity) and arity >= 0 end) do
-      raise ArgumentError, "expected #{inspect(option)} to be a keyword list of function names and arities"
+      raise ArgumentError, "expected #{inspect(option)} to be a keyword list of names and arities"
     end
   end
 end

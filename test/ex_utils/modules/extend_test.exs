@@ -6,6 +6,9 @@ defmodule ExUtils.Tests.Modules.Extend do
     def b, do: :b
     def b(value), do: {:b, value}
     def c(left, right), do: {:c, left, right}
+    defguard positive?(n) when is_integer(n) and n > 0
+    defmacro caller(tag \\ :default), do: {__CALLER__.module, tag}
+    defmacro round(value), do: value
   end
 
   defmodule Extended do
@@ -21,11 +24,11 @@ defmodule ExUtils.Tests.Modules.Extend do
   end
 
   defmodule Only do
-    use ExUtils.Modules.Extend, from: Original, only: [b: 1, a: 0]
+    use ExUtils.Modules.Extend, from: Original, only: [b: 1, a: 0, positive?: 1, caller: 1]
   end
 
   defmodule Except do
-    use ExUtils.Modules.Extend, from: Original, except: [b: 1]
+    use ExUtils.Modules.Extend, from: Original, except: [b: 1, positive?: 1, caller: 1]
   end
 
   describe "__using__/1" do
@@ -43,6 +46,21 @@ defmodule ExUtils.Tests.Modules.Extend do
       assert Extended.b(:value) == {:overridden, :value}
     end
 
+    test "forwards macros with the consumer's compile-time environment" do
+      require Extended
+
+      assert Extended.caller() == {__MODULE__, :default}
+      assert Extended.caller(:explicit) == {__MODULE__, :explicit}
+      assert Extended.round(:value) == :value
+    end
+
+    test "forwards guards that work in when clauses" do
+      require Extended
+
+      assert match?(value when Extended.positive?(value), 1)
+      refute match?(value when Extended.positive?(value), -1)
+    end
+
     test "delegates only the requested function arities" do
       assert Only.a() == :a
       assert Only.b(:value) == {:b, :value}
@@ -53,6 +71,19 @@ defmodule ExUtils.Tests.Modules.Extend do
     test "excludes only the specified function arity" do
       assert Except.b() == :b
       refute function_exported?(Except, :b, 1)
+    end
+
+    test "selects macros and guards by name and arity" do
+      require Except
+      require Only
+
+      assert Only.caller(:only) == {__MODULE__, :only}
+      assert match?(value when Only.positive?(value), 1)
+      refute macro_exported?(Only, :caller, 0)
+
+      assert Except.caller() == {__MODULE__, :default}
+      refute macro_exported?(Except, :caller, 1)
+      refute macro_exported?(Except, :positive?, 1)
     end
 
     test "raises when both selectors are passed" do
@@ -76,7 +107,7 @@ defmodule ExUtils.Tests.Modules.Extend do
           end
 
         assert_raise ArgumentError,
-                     "expected #{inspect(option)} to be a keyword list of function names and arities",
+                     "expected #{inspect(option)} to be a keyword list of names and arities",
                      fn ->
                        Module.create(__MODULE__.InvalidSelector, extend_code, __ENV__)
                      end

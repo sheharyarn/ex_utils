@@ -21,6 +21,10 @@ defmodule ExUtils.Tests do
     use ExUtils, for: Lists, except: [replace: 3]
   end
 
+  defmodule Numeric do
+    use ExUtils, for: Numbers, only: [is_positive: 1]
+  end
+
   describe "__using__/1" do
     test "delegates functions from a module named relative to ExUtils" do
       assert Utils.Lists.compact([1, nil, 2]) == [1, 2]
@@ -43,6 +47,13 @@ defmodule ExUtils.Tests do
       assert Filtered.compact([1, nil, 2]) == [1, 2]
       assert function_exported?(Filtered, :replace, 2)
       refute function_exported?(Filtered, :replace, 3)
+    end
+
+    test "forwards guards from an ExUtils module" do
+      require Numeric
+
+      assert match?(value when Numeric.is_positive(value), 1)
+      refute macro_exported?(Numeric, :is_numeric, 1)
     end
   end
 end

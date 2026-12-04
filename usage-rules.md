@@ -29,7 +29,7 @@ Modules
 
 ### `ExUtils`
 
-- `__using__/1` — Extend an ExUtils module with `use ExUtils, for: ...`.
+- `__using__/1` — Forward ExUtils functions, macros, and guards to your module.
 
 
 ### `ExUtils.Configs`
@@ -80,7 +80,7 @@ Set `config :ex_utils, otp_app: :your_app` before using these helpers.
 
 ### `ExUtils.Modules.Extend`
 
-- `__using__/1` — Delegate all public functions for a module "extend" behavior.
+- `__using__/1` — Forward a module's public functions, macros, and guards.
 
 
 ### `ExUtils.Numbers`
