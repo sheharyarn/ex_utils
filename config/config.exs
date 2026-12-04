@@ -8,4 +8,5 @@ import Config
 
 config :ex_utils,
   otp_app: :ex_utils,
+  blanks: ExUtils.MixProject.application()[:env][:blanks],
   testing?: false

@@ -4,47 +4,59 @@ defmodule ExUtils.Terms do
   """
 
   @doc """
-  Evaluates if a value is blank.
+  Checks if a value is blank.
 
-  Returns `true` for `nil`, `false`, `0`, empty strings, whitespace-only strings,
-  empty lists, and empty maps.
+  ## Options
+
+  - `:blanks` - A list of literal values and `check: predicate` entries,
+    where predicate is a 1-arity function for determining if the passed
+    term is blank. Defaults to the `:blanks` ex_utils config
+    (see [Global Configuration](#blank?/2-global-configuration) below).
 
   ## Examples
 
   ```elixir
-  iex> blank?(0)
-  true
   iex> blank?(nil)
   true
+  iex> blank?("     ")
+  true
+  iex> blank?("Ada Lovelace")
+  false
   iex> blank?(false)
-  true
-  iex> blank?("")
-  true
-  iex> blank?("  ")
-  true
-  iex> blank?([])
-  true
-  iex> blank?(%{})
-  true
-  iex> blank?([1])
   false
-  iex> blank?("Hello")
-  false
+  iex> blank?(0, blanks: [nil, 0])
+  true
+  iex> blank?("---", blanks: [check: &(&1 =~ ~r/^-+$/)])
+  true
   ```
+
+  ## Global Configuration
+
+  `:blanks` can also be configured globally for all utilities using this
+  internally by adding the following to your `config.exs`:
+
+  ```elixir
+  config :ex_utils,
+    blanks: [nil, 0, false]
+  ```
+
+  When not set, this defaults to `#{inspect(Application.compile_env(:ex_utils, :blanks))}`.
   """
-  @spec blank?(any()) :: boolean()
-  def blank?(0), do: true
-  def blank?(nil), do: true
-  def blank?(false), do: true
-  def blank?(str) when is_binary(str), do: String.trim(str) == ""
-  def blank?(list) when is_list(list), do: list == []
-  def blank?(map) when is_map(map), do: map_size(map) == 0
-  def blank?(_), do: false
+  @spec blank?(any(), Keyword.t()) :: boolean()
+  def blank?(term, opts \\ []) do
+    blanks = Keyword.get_lazy(opts, :blanks, fn -> Application.fetch_env!(:ex_utils, :blanks) end)
+
+    Enum.any?(blanks, fn
+      {:check, predicate} when is_function(predicate, 1) -> predicate.(term) == true
+      value -> value == term
+    end)
+  end
 
   @doc """
-  Evaluates if a value is present.
+  Checks if a term is present.
 
-  This is the opposite of `blank?/1`.
+  This is the opposite of `blank?/2`. See it for more details and
+  configuration options.
 
   ## Examples
 
@@ -53,12 +65,14 @@ defmodule ExUtils.Terms do
   true
   iex> present?(nil)
   false
+  iex> present?(0)
+  true
+  iex> present?(0, blanks: [nil, 0])
+  false
   ```
   """
-  @spec present?(any()) :: boolean()
-  def present?(term) do
-    not blank?(term)
-  end
+  @spec present?(any(), Keyword.t()) :: boolean()
+  def present?(term, opts \\ []), do: not blank?(term, opts)
 
   @doc """
   Checks if the term is a struct as well as a map
@@ -97,4 +111,8 @@ defmodule ExUtils.Terms do
   """
   @spec is_pure_map?(any()) :: boolean()
   def is_pure_map?(term), do: is_map(term) and ExUtils.Maps.pure?(term)
+
+  @doc false
+  @spec __blank_check__(any()) :: boolean()
+  def __blank_check__(term), do: is_binary(term) and term =~ ~r/^\s+$/
 end

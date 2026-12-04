@@ -203,9 +203,9 @@ defmodule ExUtils.Tests.Maps do
 
   describe "drop_blank_values/2" do
     test "removes values considered blank by default" do
-      map = %{nil: nil, string: "", list: [], false: false, zero: 0, map: %{}}
+      map = %{nil: nil, string: "", list: [], false: false, zero: 0, map: %{}, whitespace: " \t", name: "a b"}
 
-      assert drop_blank_values(map) == %{false: false, zero: 0, map: %{}}
+      assert drop_blank_values(map) == %{false: false, zero: 0, name: "a b"}
     end
 
     test "uses custom blank values" do
@@ -221,6 +221,7 @@ defmodule ExUtils.Tests.Maps do
       assert maybe_put(%{name: "Mary"}, :name, "John") == %{name: "John"}
       assert maybe_put(%{}, :active, false) == %{active: false}
       assert maybe_put(%{}, :count, 0) == %{count: 0}
+      assert maybe_put(%{}, :name, "Mary Jane") == %{name: "Mary Jane"}
     end
 
     test "ignores values considered blank by default" do
@@ -229,6 +230,8 @@ defmodule ExUtils.Tests.Maps do
       assert maybe_put(map, :name, nil) == map
       assert maybe_put(map, :name, "") == map
       assert maybe_put(map, :name, []) == map
+      assert maybe_put(map, :name, %{}) == map
+      assert maybe_put(map, :name, " ") == map
     end
 
     test "uses custom blank values" do

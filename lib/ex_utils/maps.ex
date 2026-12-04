@@ -7,8 +7,6 @@ defmodule ExUtils.Maps do
   @dropped_structs [Ecto.Association.NotLoaded]
   @ignored_structs [Date, Time, DateTime, NaiveDateTime]
 
-  @blanks [nil, "", []]
-
   @doc """
   Checks whether a given map is a plain/pure map.
 
@@ -268,12 +266,12 @@ defmodule ExUtils.Maps do
 
   ## Options
 
-  - `:blanks` - Values considered blank. Defaults to `#{inspect(@blanks)}`.
+  - `:blanks` - Blank values and predicates. May also be configured globally. See `ExUtils.Terms.blank?/2`.
 
   ## Examples
 
   ```elixir
-  iex> ExUtils.Maps.drop_blank_values(%{a: 123, b: nil, c: "", d: [], e: false})
+  iex> ExUtils.Maps.drop_blank_values(%{a: 123, b: nil, c: " ", d: %{}, e: false})
   %{a: 123, e: false}
 
   iex> ExUtils.Maps.drop_blank_values(%{count: 0, active: false}, blanks: [nil, 0])
@@ -282,10 +280,8 @@ defmodule ExUtils.Maps do
   """
   @spec drop_blank_values(map(), Keyword.t()) :: map()
   def drop_blank_values(%{} = map, opts \\ []) do
-    blanks = Keyword.get(opts, :blanks, @blanks)
-
     map
-    |> Enum.reject(fn {_key, value} -> value in blanks end)
+    |> Enum.reject(fn {_key, value} -> ExUtils.Terms.blank?(value, opts) end)
     |> Map.new()
   end
 
@@ -294,7 +290,7 @@ defmodule ExUtils.Maps do
 
   ## Options
 
-  - `:blanks` - Values considered blank. Defaults to `#{inspect(@blanks)}`.
+  - `:blanks` - Blank values and predicates. May also be configured globally. See `ExUtils.Terms.blank?/2`.
 
   ## Examples
 
@@ -314,9 +310,7 @@ defmodule ExUtils.Maps do
   """
   @spec maybe_put(map(), any(), any(), Keyword.t()) :: map()
   def maybe_put(%{} = map, key, value, opts \\ []) do
-    blanks = Keyword.get(opts, :blanks, @blanks)
-
-    if value in blanks do
+    if ExUtils.Terms.blank?(value, opts) do
       map
     else
       Map.put(map, key, value)
