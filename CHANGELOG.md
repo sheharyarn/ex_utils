@@ -3,6 +3,15 @@ Changelog
 
 
 
+[v2.1.0] - 2026-12-04
+---------------------
+
+- [New] Add `:only` and `:except` to `use ExUtils` and `ExUtils.Modules.Extend` to select delegated functions.
+- [New] Add `ExUtils.Maps.pure?/1` to check whether a map is plain.
+- [New] Add `usage-rules.md` to help coding agents find and reuse ExUtils helpers.
+
+
+
 [v2.0.0] - 2026-12-01
 ---------------------
 
@@ -116,6 +125,7 @@ Changelog
 
 
 
+[v2.1.0]: https://github.com/sheharyarn/ex_utils/compare/v2.0.0...v2.1.0
 [v2.0.0]: https://github.com/sheharyarn/ex_utils/compare/v1.0.1...v2.0.0
 [v1.0.1]: https://github.com/sheharyarn/ex_utils/compare/v1.0.0...v1.0.1
 [v1.0.0]: https://github.com/sheharyarn/ex_utils/compare/v0.1.7...v1.0.0

@@ -3,7 +3,7 @@ defmodule ExUtils.MixProject do
 
   @app :ex_utils
   @name "ExUtils"
-  @version "2.0.0"
+  @version "2.1.0"
   @github "https://github.com/sheharyarn/#{@app}"
 
   def project do
@@ -25,7 +25,7 @@ defmodule ExUtils.MixProject do
       docs: [
         main: @name,
         canonical: "https://hexdocs.pm/#{@app}",
-        extras: ["README.md"],
+        extras: ["README.md", {"usage-rules.md", title: "Usage Rules for Agents"}],
         groups_for_modules: [
           ExUtils: ~r/^ExUtils\.(?!(?:Ecto|Modules)(?:\.|$)).+/,
           "ExUtils.Modules": ~r/^ExUtils\.Modules(?:\.|$)/,

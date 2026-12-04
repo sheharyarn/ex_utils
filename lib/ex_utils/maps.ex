@@ -24,7 +24,7 @@ defmodule ExUtils.Maps do
   false
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "2.1.0"
   @spec pure?(map()) :: boolean()
   def pure?(%{} = map), do: not is_map_key(map, :__struct__)
 
