@@ -39,6 +39,17 @@ Replace `:your_app` with your application's OTP app name.
 
 
 
+## Usage
+
+ExUtils ships a `usage-rules.md` file to help coding agents find existing helpers.
+
+- **Manually:** Copy `deps/ex_utils/usage-rules.md` into your project's `AGENTS.md`.
+- **With [UsageRules][usage-rules-docs]:** Add `:ex_utils` to your project's
+  `usage_rules` package list and run `mix usage_rules.sync`. If you use `:all`,
+  just run the sync command.
+
+
+
 ## Modules
 
 ExUtils is organized in independent modules, each providing helpers for
@@ -104,6 +115,7 @@ This package is available as open source under the terms of the [MIT License][li
   [github-fork]:      https://github.com/sheharyarn/ex_utils/fork
 
   [hexpm]:            https://hex.pm/packages/ex_utils
+  [usage-rules-docs]: https://usage-rules.hexdocs.pm/readme.html
   [docs]:             https://hexdocs.pm/ex_utils/ExUtils.html
   [docs-configs]:     https://hexdocs.pm/ex_utils/ExUtils.Configs.html
   [docs-ecto-changesets]: https://hexdocs.pm/ex_utils/ExUtils.Ecto.Changesets.html
