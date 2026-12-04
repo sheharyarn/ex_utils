@@ -89,7 +89,7 @@ defmodule ExUtils.MixProject do
       name: @app,
       maintainers: ["Sheharyar Naseer"],
       licenses: ~w[MIT],
-      files: ~w(mix.exs lib README.md),
+      files: ~w(mix.exs lib README.md usage-rules.md),
       links: %{"GitHub" => @github}
     ]
   end
