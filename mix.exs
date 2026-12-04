@@ -22,16 +22,7 @@ defmodule ExUtils.MixProject do
       name: @name,
       source_url: @github,
       homepage_url: @github,
-      docs: [
-        main: @name,
-        canonical: "https://hexdocs.pm/#{@app}",
-        extras: ["README.md", {"usage-rules.md", title: "Usage Rules for Agents"}],
-        groups_for_modules: [
-          ExUtils: ~r/^ExUtils\.(?!(?:Ecto|Modules)(?:\.|$)).+/,
-          "ExUtils.Modules": ~r/^ExUtils\.Modules(?:\.|$)/,
-          "ExUtils.Ecto": ~r/^ExUtils\.Ecto(?:\.|$)/
-        ]
-      ]
+      docs: docs()
     ]
   end
 
@@ -53,15 +44,6 @@ defmodule ExUtils.MixProject do
       {:ex_doc, ">= 0.0.0", only: :dev},
       {:inch_ex, ">= 0.0.0", only: :docs},
       {:sobelow, "~> 0.16", only: :dev}
-    ]
-  end
-
-  defp dialyzer do
-    [
-      plt_add_apps: [:ecto, :decimal],
-      plt_local_path: "priv/plts",
-      plt_core_path: "priv/plts",
-      flags: [:error_handling]
     ]
   end
 
@@ -91,6 +73,34 @@ defmodule ExUtils.MixProject do
       licenses: ~w[MIT],
       files: ~w(mix.exs lib README.md usage-rules.md),
       links: %{"GitHub" => @github}
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      source_url: @github,
+      source_ref: "v#{@version}",
+      canonical: "https://hexdocs.pm/#{@app}",
+      extras: [
+        "README.md",
+        "CHANGELOG.md",
+        {"usage-rules.md", title: "Usage Rules for Agents"}
+      ],
+      groups_for_modules: [
+        ExUtils: ~r/^ExUtils\.(?!(?:Ecto|Modules)(?:\.|$)).+/,
+        "ExUtils.Modules": ~r/^ExUtils\.Modules(?:\.|$)/,
+        "ExUtils.Ecto": ~r/^ExUtils\.Ecto(?:\.|$)/
+      ]
+    ]
+  end
+
+  defp dialyzer do
+    [
+      plt_add_apps: [:ecto, :decimal],
+      plt_local_path: "priv/plts",
+      plt_core_path: "priv/plts",
+      flags: [:error_handling]
     ]
   end
 end
