@@ -80,7 +80,9 @@ defmodule ExUtils.Terms do
   def is_struct?(_), do: false
 
   @doc """
-  Checks if the term is a pure map (i.e. not a struct)
+  Checks if the term is a plain map.
+
+  Also see `ExUtils.Maps.pure?/1`.
 
   ## Example
 
@@ -89,10 +91,10 @@ defmodule ExUtils.Terms do
   true
   iex> ExUtils.Terms.is_pure_map?(%URI{})
   false
+  iex> ExUtils.Terms.is_pure_map?([a: 1])
+  false
   ```
   """
   @spec is_pure_map?(any()) :: boolean()
-  def is_pure_map?(term) do
-    is_map(term) && !is_struct?(term)
-  end
+  def is_pure_map?(term), do: is_map(term) and ExUtils.Maps.pure?(term)
 end

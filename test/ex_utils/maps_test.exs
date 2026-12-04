@@ -19,6 +19,22 @@ defmodule ExUtils.Tests.Maps do
     ]
   end
 
+  describe "pure?/1" do
+    test "returns true for plain maps", %{map: map} do
+      assert pure?(map)
+      assert pure?(%{})
+    end
+
+    test "returns false for structs and maps with a struct key" do
+      refute pure?(%Profile{})
+      refute pure?(%{__struct__: "profile"})
+    end
+
+    test "raises for non-map terms" do
+      assert_raise FunctionClauseError, fn -> apply(ExUtils.Maps, :pure?, [[:a]]) end
+    end
+  end
+
   describe "from_struct/2" do
     test "converts structs to plain maps recursively" do
       account = %Account{

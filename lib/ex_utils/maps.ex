@@ -10,6 +10,25 @@ defmodule ExUtils.Maps do
   @blanks [nil, "", []]
 
   @doc """
+  Checks whether a given map is a plain/pure map.
+
+  Structs and any other maps with a `:__struct__` key return `false`.
+  For arbitrary terms, use `ExUtils.Terms.is_pure_map?/1`.
+
+  ## Examples
+
+  ```elixir
+  iex> pure?(%{a: 1})
+  true
+  iex> pure?(%URI{})
+  false
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec pure?(map()) :: boolean()
+  def pure?(%{} = map), do: not is_map_key(map, :__struct__)
+
+  @doc """
   Converts a struct/map to plain map.
 
   ## Options
