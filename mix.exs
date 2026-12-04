@@ -3,7 +3,7 @@ defmodule ExUtils.MixProject do
 
   @app :ex_utils
   @name "ExUtils"
-  @version "2.1.0"
+  @version "2.2.0"
   @github "https://github.com/sheharyarn/#{@app}"
 
   def project do
@@ -87,6 +87,7 @@ defmodule ExUtils.MixProject do
         "CHANGELOG.md",
         {"usage-rules.md", title: "Usage Rules for Agents"}
       ],
+      skip_undefined_reference_warnings_on: ["CHANGELOG.md"],
       groups_for_modules: [
         ExUtils: ~r/^ExUtils\.(?!(?:Ecto|Modules)(?:\.|$)).+/,
         "ExUtils.Modules": ~r/^ExUtils\.Modules(?:\.|$)/,

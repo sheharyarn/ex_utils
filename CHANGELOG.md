@@ -3,10 +3,12 @@ Changelog
 
 
 
-Unreleased
-----------
+[v2.2.0] - 2026-12-04
+---------------------
 
-- [New] Forward public macros and guards in `use ExUtils` and `ExUtils.Modules.Extend`, with `:only` and `:except` support.
+- [New] Add support for macros and guards in `use ExUtils` and `ExUtils.Modules.Extend`.
+- [New] Publish the usage rules in HexDocs and link them from `llms.txt`.
+- [Chore] Link docs to the exact release tag on GitHub.
 
 
 
@@ -132,6 +134,7 @@ Unreleased
 
 
 
+[v2.2.0]: https://github.com/sheharyarn/ex_utils/compare/v2.1.0...v2.2.0
 [v2.1.0]: https://github.com/sheharyarn/ex_utils/compare/v2.0.0...v2.1.0
 [v2.0.0]: https://github.com/sheharyarn/ex_utils/compare/v1.0.1...v2.0.0
 [v1.0.1]: https://github.com/sheharyarn/ex_utils/compare/v1.0.0...v1.0.1
