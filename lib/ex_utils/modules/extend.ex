@@ -76,6 +76,7 @@ defmodule ExUtils.Modules.Extend do
         body = {:quote, [], [[do: call]]}
 
         quote do
+          @doc delegate_to: {unquote(module), unquote(name), unquote(arity)}
           defmacro unquote(name)(unquote_splicing(args)) do
             import Kernel, except: unquote([export]), warn: false
             import unquote(module), only: unquote([export]), warn: false
@@ -84,6 +85,7 @@ defmodule ExUtils.Modules.Extend do
         end
       else
         quote do
+          @doc delegate_to: {unquote(module), unquote(name), unquote(arity)}
           defdelegate unquote(name)(unquote_splicing(args)), to: unquote(module)
         end
       end

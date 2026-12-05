@@ -3,6 +3,14 @@ Changelog
 
 
 
+Unreleased
+----------
+
+- [Fix] Link forwarded macros and guards to their source docs, just like delegated functions.
+- [Fix] Use the default blank values when the consuming app leaves `:blanks` unset.
+
+
+
 [v3.0.0] - 2026-12-05
 ---------------------
 
