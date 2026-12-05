@@ -4,6 +4,26 @@ defmodule ExUtils.Strings do
   """
 
   @doc """
+  Trims leading and trailing whitespace.
+
+  This is the same as `String.trim/1` but also handles `nil` inputs,
+  returning them as-is.
+
+  ## Examples
+
+  ```elixir
+  iex> trim("  hello  ")
+  "hello"
+  iex> trim(nil)
+  nil
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec trim(String.t() | nil) :: String.t() | nil
+  def trim(nil), do: nil
+  def trim(string) when is_binary(string), do: String.trim(string)
+
+  @doc """
   Truncates a string to the given `length`.
 
   This counts the given string's graphemes and truncates at most `length`,

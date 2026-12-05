@@ -4,6 +4,13 @@ defmodule ExUtils.Tests.Strings do
 
   doctest ExUtils.Strings
 
+  describe "trim/1" do
+    test "trims whitespace and preserves nil" do
+      assert trim(" \t hello \n") == "hello"
+      assert trim(nil) == nil
+    end
+  end
+
   describe "truncate/3" do
     test "preserves strings within the limit" do
       assert truncate("hey ", 4) == "hey "
