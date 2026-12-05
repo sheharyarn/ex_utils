@@ -1,5 +1,5 @@
-ExUtils ⚡
-=========
+ExUtils 🛠️
+==========
 
 [![Build Status][shield-github]][github-ci]
 [![Coverage Status][shield-inch]][inch-ci]
