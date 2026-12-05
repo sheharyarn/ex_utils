@@ -50,7 +50,7 @@ defmodule ExUtils.MixProject do
 
   defp description do
     """
-    Elixir utilities, helpers and shortcuts ⚡
+    Elixir utilities, helpers and shortcuts 🛠️
     """
   end
 
