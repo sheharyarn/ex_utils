@@ -78,6 +78,10 @@ defmodule ExUtils.MixProject do
   end
 
   defp docs do
+    separated = ~w[Modules Ecto]
+    separated_groups = Enum.map(separated, &{:"ExUtils.#{&1}", ~r/^ExUtils\.#{&1}(?:\.|$)/})
+    core_group_regex = ~r/^ExUtils\.(?!(?:#{Enum.join(separated, "|")})(?:\.|$)).+/
+
     [
       main: "readme",
       source_url: @github,
@@ -89,11 +93,7 @@ defmodule ExUtils.MixProject do
         {"usage-rules.md", title: "Usage Rules for Agents"}
       ],
       skip_undefined_reference_warnings_on: ["CHANGELOG.md"],
-      groups_for_modules: [
-        ExUtils: ~r/^ExUtils\.(?!(?:Ecto|Modules)(?:\.|$)).+/,
-        "ExUtils.Modules": ~r/^ExUtils\.Modules(?:\.|$)/,
-        "ExUtils.Ecto": ~r/^ExUtils\.Ecto(?:\.|$)/
-      ]
+      groups_for_modules: [ExUtils: core_group_regex] ++ separated_groups
     ]
   end
 
