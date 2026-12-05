@@ -3,6 +3,8 @@ defmodule ExUtils.Terms do
   Generic utilities for all Elixir terms
   """
 
+  @default_blanks ExUtils.MixProject.application()[:env][:blanks]
+
   @doc """
   Checks if a value is blank.
 
@@ -41,7 +43,7 @@ defmodule ExUtils.Terms do
     blanks: [nil, 0, false]
   ```
 
-  When not set, this defaults to `#{inspect(Application.compile_env(:ex_utils, :blanks))}`.
+  When not set, this defaults to `#{inspect(@default_blanks)}`.
   """
   @spec blank?(any(), Keyword.t()) :: boolean()
   def blank?(term, opts \\ []) do
