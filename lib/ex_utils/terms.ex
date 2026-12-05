@@ -76,6 +76,30 @@ defmodule ExUtils.Terms do
   def present?(term, opts \\ []), do: not blank?(term, opts)
 
   @doc """
+  Returns the term if present, otherwise `nil`.
+
+  ## Options
+
+  - `:blanks` - Blank values and predicates. See `blank?/2`.
+
+  ## Examples
+
+  ```elixir
+  iex> presence("Hello")
+  "Hello"
+  iex> presence("")
+  nil
+  iex> presence("---", blanks: [check: &(&1 =~ ~r/^-+$/)])
+  nil
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec presence(any(), Keyword.t()) :: any()
+  def presence(term, opts \\ []) do
+    if present?(term, opts), do: term
+  end
+
+  @doc """
   Checks if the term is a struct as well as a map
 
   ## Example

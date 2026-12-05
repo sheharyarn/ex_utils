@@ -50,6 +50,14 @@ defmodule ExUtils.Tests.Terms do
     end
   end
 
+  describe "presence/2" do
+    test "returns nil for blanks and preserves present values" do
+      assert presence(" ") == nil
+      assert presence(false) == false
+      assert presence(0, blanks: [0]) == nil
+    end
+  end
+
   describe "is_struct?/1" do
     test "returns true only for structs", context do
       assert is_struct?(context[:struct])
