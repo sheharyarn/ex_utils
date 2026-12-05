@@ -96,7 +96,7 @@ defmodule ExUtils.Terms do
   nil
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.0.0"
   @spec presence(any(), Keyword.t()) :: any()
   def presence(term, opts \\ []) do
     if present?(term, opts), do: term
@@ -121,7 +121,7 @@ defmodule ExUtils.Terms do
   1
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.0.0"
   @spec coalesce(list(), Keyword.t()) :: any()
   def coalesce(terms, opts \\ []) when is_list(terms) do
     Enum.find(terms, &present?(&1, opts))

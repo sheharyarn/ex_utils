@@ -3,10 +3,11 @@ Changelog
 
 
 
-Unreleased
-----------
+[v3.0.0] - 2026-12-05
+---------------------
 
-- [Breaking] Share blank configuration across helpers. By default, `false` and `0` are present, while empty maps and whitespace-only strings are blank.
+- [Breaking] Make blank values configurable per function and globally.
+- [Breaking] Default blank values are now changed to [this](https://github.com/sheharyarn/ex_utils/blob/v3.0.0/mix.exs#L34). Terms now treat `false` and `0` as present. Maps now treat empty maps and whitespace-only strings as blank.
 - [New] Add `ExUtils.Terms.presence/2` and `ExUtils.Terms.coalesce/2` for working with blank values.
 - [New] Add `ExUtils.Strings` for blank checks, trimming, and truncation.
 
@@ -143,6 +144,7 @@ Unreleased
 
 
 
+[v3.0.0]: https://github.com/sheharyarn/ex_utils/compare/v2.2.0...v3.0.0
 [v2.2.0]: https://github.com/sheharyarn/ex_utils/compare/v2.1.0...v2.2.0
 [v2.1.0]: https://github.com/sheharyarn/ex_utils/compare/v2.0.0...v2.1.0
 [v2.0.0]: https://github.com/sheharyarn/ex_utils/compare/v1.0.1...v2.0.0

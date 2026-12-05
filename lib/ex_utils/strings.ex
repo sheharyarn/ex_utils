@@ -22,7 +22,7 @@ defmodule ExUtils.Strings do
   true
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.0.0"
   @spec blank?(String.t() | nil) :: boolean()
   def blank?(nil), do: true
   def blank?(str) when is_binary(str), do: __is_blank__(str)
@@ -30,7 +30,7 @@ defmodule ExUtils.Strings do
   @doc """
   Returns `true` for strings that contain non-whitespace characters.
 
-  This is the opposite of `blank?/2`, and just like it, this
+  This is the opposite of `blank?/1`, and just like it, this
   is also not configurable. If you're looking for a generic
   version, see `ExUtils.Terms.present?/2`.
 
@@ -45,7 +45,7 @@ defmodule ExUtils.Strings do
   false
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.0.0"
   @spec present?(String.t() | nil) :: boolean()
   def present?(string), do: not blank?(string)
 
@@ -64,7 +64,7 @@ defmodule ExUtils.Strings do
   nil
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.0.0"
   @spec trim(String.t() | nil) :: String.t() | nil
   def trim(nil), do: nil
   def trim(string) when is_binary(string), do: String.trim(string)
@@ -96,7 +96,7 @@ defmodule ExUtils.Strings do
   "Hell"
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.0.0"
   @spec truncate(String.t(), non_neg_integer(), Keyword.t()) :: String.t()
   def truncate(string, length, opts \\ []) when is_binary(string) and is_integer(length) and length >= 0 do
     if String.length(string) <= length do

@@ -19,7 +19,7 @@ to HexDocs][docs] for the full list of modules, functions and macros.
 
 ```elixir
 def deps do
-  [{:ex_utils, "~> 2.2"}]
+  [{:ex_utils, "~> 3.0"}]
 end
 ```
 
