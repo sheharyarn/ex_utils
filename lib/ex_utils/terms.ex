@@ -100,6 +100,30 @@ defmodule ExUtils.Terms do
   end
 
   @doc """
+  Returns the first present term in a list, or `nil` if all are blank.
+
+  ## Options
+
+  - `:blanks` - Blank values and predicates. See `blank?/2`.
+
+  ## Examples
+
+  ```elixir
+  iex> coalesce([nil, "", false, "Hello"])
+  false
+  iex> coalesce([nil, ""])
+  nil
+  iex> coalesce([false, 0, 1], blanks: [false, 0])
+  1
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec coalesce(list(), Keyword.t()) :: any()
+  def coalesce(terms, opts \\ []) when is_list(terms) do
+    Enum.find(terms, &present?(&1, opts))
+  end
+
+  @doc """
   Checks if the term is a struct as well as a map
 
   ## Example

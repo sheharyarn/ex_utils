@@ -58,6 +58,23 @@ defmodule ExUtils.Tests.Terms do
     end
   end
 
+  describe "coalesce/2" do
+    test "returns the first present term from a list" do
+      assert coalesce([nil, [], %{}, false, "next"]) == false
+      assert coalesce([nil, "two words", "next"]) == "two words"
+    end
+
+    test "returns nil when no value is present" do
+      assert coalesce([]) == nil
+      assert coalesce([nil, "", %{}]) == nil
+    end
+
+    test "uses custom blank values" do
+      assert coalesce([0, 1], blanks: [0]) == 1
+      assert coalesce([[], "next"], blanks: []) == []
+    end
+  end
+
   describe "is_struct?/1" do
     test "returns true only for structs", context do
       assert is_struct?(context[:struct])
