@@ -4,6 +4,32 @@ defmodule ExUtils.Tests.Strings do
 
   doctest ExUtils.Strings
 
+  describe "blank?/1" do
+    test "returns true for nil, empty strings, and whitespace-only strings" do
+      assert blank?(nil)
+      assert blank?("")
+      assert blank?(" \t\n")
+      assert blank?("\u00A0")
+    end
+
+    test "returns false for strings with non-whitespace characters" do
+      refute blank?(" two words ")
+    end
+  end
+
+  describe "present?/1" do
+    test "returns true for strings with non-whitespace characters" do
+      assert present?(" two words ")
+    end
+
+    test "returns false for nil, empty strings, and whitespace-only strings" do
+      refute present?(nil)
+      refute present?("")
+      refute present?(" \t\n")
+      refute present?("\u00A0")
+    end
+  end
+
   describe "trim/1" do
     test "trims whitespace and preserves nil" do
       assert trim(" \t hello \n") == "hello"

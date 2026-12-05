@@ -4,6 +4,52 @@ defmodule ExUtils.Strings do
   """
 
   @doc """
+  Returns `true` for `nil`, empty strings, and whitespace-only
+  strings.
+
+  Unlike other blank-based functions, this is not configurable
+  and only accepts string or `nil` inputs. If you're looking for
+  a generic, configurable version, see `ExUtils.Terms.blank?/2`.
+
+  ## Examples
+
+  ```elixir
+  iex> blank?("hello world")
+  false
+  iex> blank?("      ")
+  true
+  iex> blank?(nil)
+  true
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec blank?(String.t() | nil) :: boolean()
+  def blank?(nil), do: true
+  def blank?(str) when is_binary(str), do: __is_blank__(str)
+
+  @doc """
+  Returns `true` for strings that contain non-whitespace characters.
+
+  This is the opposite of `blank?/2`, and just like it, this
+  is also not configurable. If you're looking for a generic
+  version, see `ExUtils.Terms.present?/2`.
+
+  ## Examples
+
+  ```elixir
+  iex> present?("hello world")
+  true
+  iex> present?("      ")
+  false
+  iex> present?(nil)
+  false
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec present?(String.t() | nil) :: boolean()
+  def present?(string), do: not blank?(string)
+
+  @doc """
   Trims leading and trailing whitespace.
 
   This is the same as `String.trim/1` but also handles `nil` inputs,
@@ -62,4 +108,8 @@ defmodule ExUtils.Strings do
       prefix <> suffix
     end
   end
+
+  @doc false
+  @spec __is_blank__(any()) :: boolean()
+  def __is_blank__(term), do: is_binary(term) and String.trim(term) == ""
 end

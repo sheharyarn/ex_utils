@@ -31,7 +31,7 @@ defmodule ExUtils.MixProject do
       env: [
         otp_app: nil,
         testing?: false,
-        blanks: [nil, "", [], %{}, check: &ExUtils.Terms.__blank_check__/1]
+        blanks: [nil, "", [], %{}, check: &ExUtils.Strings.__is_blank__/1]
       ],
       extra_applications: [:crypto, :logger]
     ]

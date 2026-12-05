@@ -32,8 +32,9 @@ defmodule ExUtils.Terms do
 
   ## Global Configuration
 
-  `:blanks` can also be configured globally for all utilities using this
-  internally by adding the following to your `config.exs`:
+  `:blanks` can also be configured globally for this function and all
+  other utilities using this internally, by adding the following to
+  your `config.exs`:
 
   ```elixir
   config :ex_utils,
@@ -111,8 +112,4 @@ defmodule ExUtils.Terms do
   """
   @spec is_pure_map?(any()) :: boolean()
   def is_pure_map?(term), do: is_map(term) and ExUtils.Maps.pure?(term)
-
-  @doc false
-  @spec __blank_check__(any()) :: boolean()
-  def __blank_check__(term), do: is_binary(term) and term =~ ~r/^\s+$/
 end
