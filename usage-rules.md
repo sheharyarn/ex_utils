@@ -117,10 +117,20 @@ Add `ExUtils.Runner` to your supervision tree before using this.
 - `group_results/1` — Group `:ok` and `:error` results into a map.
 
 
+### `ExUtils.Strings`
+
+- `blank?/1` — Check if a string is blank.
+- `present?/1` — Check if a string is present.
+- `trim/1` — Trim whitespace while preserving nils.
+- `truncate/2`, `truncate/3` — Limit a string's length.
+
+
 ### `ExUtils.Terms`
 
-- `blank?/1` — Check whether a term is blank.
-- `present?/1` — Check whether a term is nonblank.
+- `blank?/1`, `blank?/2` — Check whether a term is blank (configurable).
+- `present?/1`, `present?/2` — Check whether a term is non-blank (configurable).
+- `presence/1`, `presence/2` — Return the term or nil if blank.
+- `coalesce/1`, `coalesce/2` — Return the first non-blank value in a list.
 - `is_struct?/1` — Check whether a term is a struct.
 - `is_pure_map?/1` — Check whether a term is a plain map.
 

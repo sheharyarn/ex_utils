@@ -37,6 +37,9 @@ config :ex_utils,
 
 Replace `:your_app` with your application's OTP app name.
 
+You may optionally also configure global `:blanks` values. See
+[`ExUtils.Terms.blank?/2`][docs-terms-blanks] for more details.
+
 
 
 ## Usage
@@ -74,6 +77,7 @@ all docs at on [HexDocs][docs] for the complete API.
 | [`ExUtils.Numbers`][docs-numbers] |
 | [`ExUtils.Random`][docs-random] |
 | [`ExUtils.Runner`][docs-runner] |
+| [`ExUtils.Strings`][docs-strings] |
 | [`ExUtils.Terms`][docs-terms] |
 | [`ExUtils.Typespecs`][docs-typespecs] |
 | [`ExUtils.URLs`][docs-urls] |
@@ -111,33 +115,35 @@ This package is available as open source under the terms of the [MIT License][li
 
 
 
-  [license]:          https://opensource.org/licenses/MIT
-  [github-fork]:      https://github.com/sheharyarn/ex_utils/fork
+  [license]:                https://opensource.org/licenses/MIT
+  [github-fork]:            https://github.com/sheharyarn/ex_utils/fork
+  [hexpm]:                  https://hex.pm/packages/ex_utils
+  [usage-rules-docs]:       https://usage-rules.hexdocs.pm/readme.html
 
-  [hexpm]:            https://hex.pm/packages/ex_utils
-  [usage-rules-docs]: https://usage-rules.hexdocs.pm/readme.html
-  [docs]:             https://hexdocs.pm/ex_utils/ExUtils.html
-  [docs-configs]:     https://hexdocs.pm/ex_utils/ExUtils.Configs.html
-  [docs-ecto-changesets]: https://hexdocs.pm/ex_utils/ExUtils.Ecto.Changesets.html
-  [docs-ecto-fragments]: https://hexdocs.pm/ex_utils/ExUtils.Ecto.Fragments.html
-  [docs-files]:       https://hexdocs.pm/ex_utils/ExUtils.Files.html
-  [docs-keywords]:    https://hexdocs.pm/ex_utils/ExUtils.Keywords.html
-  [docs-lists]:       https://hexdocs.pm/ex_utils/ExUtils.Lists.html
-  [docs-maps]:        https://hexdocs.pm/ex_utils/ExUtils.Maps.html
-  [docs-modules]:     https://hexdocs.pm/ex_utils/ExUtils.Modules.html
-  [docs-modules-extend]: https://hexdocs.pm/ex_utils/ExUtils.Modules.Extend.html
-  [docs-numbers]:     https://hexdocs.pm/ex_utils/ExUtils.Numbers.html
-  [docs-random]:      https://hexdocs.pm/ex_utils/ExUtils.Random.html
-  [docs-runner]:      https://hexdocs.pm/ex_utils/ExUtils.Runner.html
-  [docs-terms]:       https://hexdocs.pm/ex_utils/ExUtils.Terms.html
-  [docs-typespecs]:   https://hexdocs.pm/ex_utils/ExUtils.Typespecs.html
-  [docs-urls]:        https://hexdocs.pm/ex_utils/ExUtils.URLs.html
+  [docs]:                   https://hexdocs.pm/ex_utils/ExUtils.html
+  [docs-configs]:           https://hexdocs.pm/ex_utils/ExUtils.Configs.html
+  [docs-ecto-changesets]:   https://hexdocs.pm/ex_utils/ExUtils.Ecto.Changesets.html
+  [docs-ecto-fragments]:    https://hexdocs.pm/ex_utils/ExUtils.Ecto.Fragments.html
+  [docs-files]:             https://hexdocs.pm/ex_utils/ExUtils.Files.html
+  [docs-keywords]:          https://hexdocs.pm/ex_utils/ExUtils.Keywords.html
+  [docs-lists]:             https://hexdocs.pm/ex_utils/ExUtils.Lists.html
+  [docs-maps]:              https://hexdocs.pm/ex_utils/ExUtils.Maps.html
+  [docs-modules]:           https://hexdocs.pm/ex_utils/ExUtils.Modules.html
+  [docs-modules-extend]:    https://hexdocs.pm/ex_utils/ExUtils.Modules.Extend.html
+  [docs-numbers]:           https://hexdocs.pm/ex_utils/ExUtils.Numbers.html
+  [docs-random]:            https://hexdocs.pm/ex_utils/ExUtils.Random.html
+  [docs-runner]:            https://hexdocs.pm/ex_utils/ExUtils.Runner.html
+  [docs-strings]:           https://hexdocs.pm/ex_utils/ExUtils.Strings.html
+  [docs-terms]:             https://hexdocs.pm/ex_utils/ExUtils.Terms.html
+  [docs-terms-blanks]:      https://hexdocs.pm/ex_utils/ExUtils.Terms.html#blank?/2-global-configuration
+  [docs-typespecs]:         https://hexdocs.pm/ex_utils/ExUtils.Typespecs.html
+  [docs-urls]:              https://hexdocs.pm/ex_utils/ExUtils.URLs.html
 
-  [github-ci]:        https://github.com/sheharyarn/ex_utils/actions/workflows/ci.yml
-  [inch-ci]:          https://inch-ci.org/github/sheharyarn/ex_utils
+  [github-ci]:              https://github.com/sheharyarn/ex_utils/actions/workflows/ci.yml
+  [inch-ci]:                https://inch-ci.org/github/sheharyarn/ex_utils
 
-  [shield-github]:    https://github.com/sheharyarn/ex_utils/actions/workflows/ci.yml/badge.svg
-  [shield-downloads]: https://img.shields.io/hexpm/dt/ex_utils.svg
-  [shield-version]:   https://img.shields.io/hexpm/v/ex_utils.svg
-  [shield-license]:   https://img.shields.io/hexpm/l/ex_utils.svg
-  [shield-inch]:      https://inch-ci.org/github/sheharyarn/ex_utils.svg?branch=master
+  [shield-github]:          https://github.com/sheharyarn/ex_utils/actions/workflows/ci.yml/badge.svg
+  [shield-downloads]:       https://img.shields.io/hexpm/dt/ex_utils.svg
+  [shield-version]:         https://img.shields.io/hexpm/v/ex_utils.svg
+  [shield-license]:         https://img.shields.io/hexpm/l/ex_utils.svg
+  [shield-inch]:            https://inch-ci.org/github/sheharyarn/ex_utils.svg?branch=master

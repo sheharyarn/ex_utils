@@ -3,6 +3,15 @@ Changelog
 
 
 
+Unreleased
+----------
+
+- [Breaking] Share blank configuration across helpers. By default, `false` and `0` are present, while empty maps and whitespace-only strings are blank.
+- [New] Add `ExUtils.Terms.presence/2` and `ExUtils.Terms.coalesce/2` for working with blank values.
+- [New] Add `ExUtils.Strings` for blank checks, trimming, and truncation.
+
+
+
 [v2.2.0] - 2026-12-04
 ---------------------
 
