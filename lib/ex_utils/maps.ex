@@ -266,7 +266,8 @@ defmodule ExUtils.Maps do
 
   ## Options
 
-  - `:blanks` - Blank values and predicates. May also be configured globally. See `ExUtils.Terms.blank?/2`.
+  - `:blanks` - Blank values and predicates. See `ExUtils.Terms.blank?/2` for format,
+     defaults, and global configuration.
 
   ## Examples
 
@@ -290,7 +291,8 @@ defmodule ExUtils.Maps do
 
   ## Options
 
-  - `:blanks` - Blank values and predicates. May also be configured globally. See `ExUtils.Terms.blank?/2`.
+  - `:blanks` - Blank values and predicates. See `ExUtils.Terms.blank?/2` for format,
+     defaults, and global configuration.
 
   ## Examples
 

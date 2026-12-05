@@ -78,9 +78,12 @@ defmodule ExUtils.Terms do
   @doc """
   Returns the term if present, otherwise `nil`.
 
+  Imitates Ruby's `#presence` function.
+
   ## Options
 
-  - `:blanks` - Blank values and predicates. See `blank?/2`.
+  - `:blanks` - Blank values and predicates. See `blank?/2` for format,
+     defaults, and global configuration.
 
   ## Examples
 
@@ -104,7 +107,8 @@ defmodule ExUtils.Terms do
 
   ## Options
 
-  - `:blanks` - Blank values and predicates. See `blank?/2`.
+  - `:blanks` - Blank values and predicates. See `blank?/2` for format,
+     defaults, and global configuration.
 
   ## Examples
 
