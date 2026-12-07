@@ -8,7 +8,7 @@ Unreleased
 
 - [Fix] Link forwarded macros and guards to their source docs, just like delegated functions.
 - [Fix] Use the default blank values when the consuming app leaves `:blanks` unset.
-- [Fix] Convert keys of maps inside lists in `ExUtils.Maps.atomize_keys/3` and `stringify_keys/3` with `deep: true`.
+- [New] Add `:lists` to `ExUtils.Maps.atomize_keys/3` and `stringify_keys/3` to also convert maps inside lists.
 
 
 

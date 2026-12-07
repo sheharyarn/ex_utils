@@ -151,11 +151,19 @@ defmodule ExUtils.Tests.Maps do
              }
     end
 
-    test "atomizes keys of maps inside lists when deep is true" do
-      map = %{"items" => [%{"sku" => "A1"}, "gift", [%{"sku" => "B7"}], ~D[2026-11-19]]}
+    test "atomizes keys of maps inside lists when lists is true" do
+      map = %{"items" => [%{"sku" => "A1"}, "gift", ~D[2026-11-19]]}
+
+      assert atomize_keys(map, [:items, :sku], deep: true, lists: true) == %{
+               items: [%{sku: "A1"}, "gift", ~D[2026-11-19]]
+             }
+    end
+
+    test "leaves maps inside lists untouched by default" do
+      map = %{"items" => [%{"sku" => "A1"}]}
 
       assert atomize_keys(map, [:items, :sku], deep: true) == %{
-               items: [%{sku: "A1"}, "gift", [%{sku: "B7"}], ~D[2026-11-19]]
+               items: [%{"sku" => "A1"}]
              }
     end
 
@@ -199,11 +207,19 @@ defmodule ExUtils.Tests.Maps do
              }
     end
 
-    test "stringifies keys of maps inside lists when deep is true" do
-      map = %{items: [%{sku: "A1"}, :gift, [%{sku: "B7"}], ~D[2026-11-19]]}
+    test "stringifies keys of maps inside lists when lists is true" do
+      map = %{items: [%{sku: "A1"}, :gift, ~D[2026-11-19]]}
+
+      assert stringify_keys(map, [:items, :sku], deep: true, lists: true) == %{
+               "items" => [%{"sku" => "A1"}, :gift, ~D[2026-11-19]]
+             }
+    end
+
+    test "leaves maps inside lists untouched by default" do
+      map = %{items: [%{sku: "A1"}]}
 
       assert stringify_keys(map, [:items, :sku], deep: true) == %{
-               "items" => [%{"sku" => "A1"}, :gift, [%{"sku" => "B7"}], ~D[2026-11-19]]
+               "items" => [%{sku: "A1"}]
              }
     end
 

@@ -151,9 +151,10 @@ defmodule ExUtils.Maps do
 
   ## Options
 
-  - `:deep` - Perform conversion for keys in nested maps, including maps inside
-    lists. Defaults to `false`.
+  - `:deep` - Perform conversion for keys in nested maps. Defaults to `false`.
   - `:drop` - Drop unconverted keys. Defaults to `false`.
+  - `:lists` - When `true`, also convert keys of maps inside lists. Only works
+    with `deep: true`. Defaults to `false`.
 
   Original, converted string keys are always dropped.
 
@@ -178,11 +179,24 @@ defmodule ExUtils.Maps do
     all? = keys == :all
     deep? = Keyword.get(opts, :deep, false)
     drop? = Keyword.get(opts, :drop, false)
+    lists? = Keyword.get(opts, :lists, false)
     string_keys = (all? && []) || Enum.map(keys, &to_string/1)
 
     map
     |> Enum.map(fn {key, value} ->
-      value = if deep?, do: convert_nested(value, &atomize_keys(&1, keys, opts)), else: value
+      value =
+        cond do
+          deep? and is_map(value) and not is_struct(value) ->
+            atomize_keys(value, keys, opts)
+
+          deep? and lists? and is_list(value) ->
+            Enum.map(value, fn item ->
+              if is_map(item) and not is_struct(item), do: atomize_keys(item, keys, opts), else: item
+            end)
+
+          true ->
+            value
+        end
 
       cond do
         all? and is_atom(key) -> {key, value}
@@ -207,9 +221,10 @@ defmodule ExUtils.Maps do
 
   ## Options
 
-  - `:deep` - Perform conversion for keys in nested maps, including maps inside
-    lists. Defaults to `false`.
+  - `:deep` - Perform conversion for keys in nested maps. Defaults to `false`.
   - `:drop` - Drop unconverted keys. Defaults to `false`.
+  - `:lists` - When `true`, also convert keys of maps inside lists. Only works
+    with `deep: true`. Defaults to `false`.
 
   Original, converted atom keys are always dropped.
 
@@ -234,11 +249,24 @@ defmodule ExUtils.Maps do
     all? = keys == :all
     deep? = Keyword.get(opts, :deep, false)
     drop? = Keyword.get(opts, :drop, false)
+    lists? = Keyword.get(opts, :lists, false)
     string_keys = (all? && []) || Enum.map(keys, &to_string/1)
 
     map
     |> Enum.map(fn {key, value} ->
-      value = if deep?, do: convert_nested(value, &stringify_keys(&1, keys, opts)), else: value
+      value =
+        cond do
+          deep? and is_map(value) and not is_struct(value) ->
+            stringify_keys(value, keys, opts)
+
+          deep? and lists? and is_list(value) ->
+            Enum.map(value, fn item ->
+              if is_map(item) and not is_struct(item), do: stringify_keys(item, keys, opts), else: item
+            end)
+
+          true ->
+            value
+        end
 
       cond do
         all? and is_binary(key) -> {key, value}
@@ -252,10 +280,6 @@ defmodule ExUtils.Maps do
     |> Enum.reject(&is_nil/1)
     |> Map.new()
   end
-
-  defp convert_nested(value, convert) when is_map(value) and not is_struct(value), do: convert.(value)
-  defp convert_nested(list, convert) when is_list(list), do: Enum.map(list, &convert_nested(&1, convert))
-  defp convert_nested(value, _convert), do: value
 
   @doc """
   Removes all keys with blank values.
