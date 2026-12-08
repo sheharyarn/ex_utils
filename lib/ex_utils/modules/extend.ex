@@ -66,17 +66,19 @@ defmodule ExUtils.Modules.Extend do
 
     macros = module.__info__(:macros)
     exports = select_exports(Modules.functions(module) ++ macros, opts)
+    guards = if Enum.any?(exports, &(&1 in macros)), do: documented_guards(module), else: []
 
     Enum.map(exports, fn {name, arity} = export ->
       args = Macro.generate_arguments(arity, __MODULE__)
+      delegate_to = Macro.escape({module, name, arity})
 
       if export in macros do
-        {name, _arity} = export
         call = {name, [], Enum.map(args, &{:unquote, [], [&1]})}
         body = {:quote, [], [[do: call]]}
+        metadata = if export in guards, do: [guard: true], else: []
 
         quote do
-          @doc delegate_to: {unquote(module), unquote(name), unquote(arity)}
+          @doc [{:delegate_to, unquote(delegate_to)} | unquote(metadata)]
           defmacro unquote(name)(unquote_splicing(args)) do
             import Kernel, except: unquote([export]), warn: false
             import unquote(module), only: unquote([export]), warn: false
@@ -85,11 +87,21 @@ defmodule ExUtils.Modules.Extend do
         end
       else
         quote do
-          @doc delegate_to: {unquote(module), unquote(name), unquote(arity)}
+          @doc delegate_to: unquote(delegate_to)
           defdelegate unquote(name)(unquote_splicing(args)), to: unquote(module)
         end
       end
     end)
+  end
+
+  defp documented_guards(module) do
+    case Code.fetch_docs(module) do
+      {:docs_v1, _, _, _, _, _, docs} ->
+        for {{:macro, name, arity}, _, _, _, %{guard: true}} <- docs, do: {name, arity}
+
+      {:error, _} ->
+        []
+    end
   end
 
   defp select_exports(exports, opts) do
