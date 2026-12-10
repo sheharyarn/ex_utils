@@ -137,8 +137,8 @@ defmodule ExUtils.Tests.Maps do
       assert atomize_keys(map, [:a]) == %{3 => 6, {:a, :b} => 5, a: 0, atom: "13"}
     end
 
-    test "atomizes selected keys in nested maps when deep is true", context do
-      assert atomize_keys(context.map, [:d], deep: true) == %{
+    test "atomizes selected keys in nested maps in maps mode", context do
+      assert atomize_keys(context.map, [:d], deep: :maps) == %{
                "a" => 1,
                "b" => %{"c" => 3, d: 4}
              }
@@ -149,6 +149,29 @@ defmodule ExUtils.Tests.Maps do
                a: 1,
                b: %{c: 3, d: 4}
              }
+    end
+
+    test "atomizes keys inside nested lists and preserves structs and other items" do
+      map = %{"items" => [%{"sku" => "A1"}, [%{"sku" => "B2"}], "gift", ~D[2026-11-19]]}
+
+      expected = %{items: [%{sku: "A1"}, [%{sku: "B2"}], "gift", ~D[2026-11-19]]}
+
+      assert atomize_keys(map, [:items, :sku], deep: :all) == expected
+      assert atomize_keys(map, [:items, :sku], deep: true) == expected
+    end
+
+    test "leaves maps inside lists untouched in maps mode" do
+      map = %{"items" => [%{"sku" => "A1"}], "primary" => %{"sku" => "B2"}}
+      expected = %{items: [%{"sku" => "A1"}], primary: %{sku: "B2"}}
+
+      assert atomize_keys(map, :all, deep: :maps) == expected
+    end
+
+    test "converts only top-level keys in disabled mode and with false", %{map: map} do
+      expected = %{a: 1, b: %{"c" => 3, "d" => 4}}
+
+      assert atomize_keys(map, :all, deep: :disabled) == expected
+      assert atomize_keys(map, :all, deep: false) == expected
     end
 
     test "drops unselected keys when drop is true" do
@@ -177,8 +200,8 @@ defmodule ExUtils.Tests.Maps do
              }
     end
 
-    test "stringifies selected keys in nested maps when deep is true", context do
-      assert stringify_keys(context.atom_map, [:d], deep: true) == %{
+    test "stringifies selected keys in nested maps in maps mode", context do
+      assert stringify_keys(context.atom_map, [:d], deep: :maps) == %{
                a: 1,
                b: %{"d" => 4, c: 3}
              }
@@ -189,6 +212,29 @@ defmodule ExUtils.Tests.Maps do
                "a" => 1,
                "b" => %{"c" => 3, "d" => 4}
              }
+    end
+
+    test "stringifies keys inside nested lists and preserves structs and other items" do
+      map = %{items: [%{sku: "A1"}, [%{sku: "B2"}], :gift, ~D[2026-11-19]]}
+
+      expected = %{"items" => [%{"sku" => "A1"}, [%{"sku" => "B2"}], :gift, ~D[2026-11-19]]}
+
+      assert stringify_keys(map, [:items, :sku], deep: :all) == expected
+      assert stringify_keys(map, [:items, :sku], deep: true) == expected
+    end
+
+    test "leaves maps inside lists untouched in maps mode" do
+      map = %{items: [%{sku: "A1"}], primary: %{sku: "B2"}}
+      expected = %{"items" => [%{sku: "A1"}], "primary" => %{"sku" => "B2"}}
+
+      assert stringify_keys(map, :all, deep: :maps) == expected
+    end
+
+    test "converts only top-level keys in disabled mode and with false", %{atom_map: map} do
+      expected = %{"a" => 1, "b" => %{c: 3, d: 4}}
+
+      assert stringify_keys(map, :all, deep: :disabled) == expected
+      assert stringify_keys(map, :all, deep: false) == expected
     end
 
     test "drops unselected keys when drop is true" do
