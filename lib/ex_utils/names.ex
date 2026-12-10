@@ -47,7 +47,7 @@ defmodule ExUtils.Names do
   end
 
   @doc """
-  Returns the first part of a name.
+  Returns the first part of a given full name.
 
   Returns `nil` for an empty string.
 
@@ -61,4 +61,28 @@ defmodule ExUtils.Names do
   @doc since: "Unreleased"
   @spec first_name(String.t()) :: String.t() | nil
   def first_name(name) when is_binary(name), do: name |> String.split() |> List.first()
+
+  @doc """
+  Returns the last part of a given full name.
+
+  This assumes the given name has at least 2 parts. If it has
+  less parts, this returns `nil`.
+
+  ## Examples
+
+  ```elixir
+  iex> last_name("Ada Byron Lovelace")
+  "Lovelace"
+  iex> last_name("Ada")
+  nil
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec last_name(String.t()) :: String.t() | nil
+  def last_name(name) when is_binary(name) do
+    case String.split(name) do
+      [_first | rest] -> List.last(rest)
+      [] -> nil
+    end
+  end
 end

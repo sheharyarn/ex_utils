@@ -27,4 +27,11 @@ defmodule ExUtils.Tests.Names do
       assert first_name(" ") == nil
     end
   end
+
+  describe "last_name/1" do
+    test "returns the last word of a multiword name" do
+      assert last_name("Ada Byron Lovelace") == "Lovelace"
+      assert last_name("Ada") == nil
+    end
+  end
 end
