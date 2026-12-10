@@ -151,10 +151,10 @@ defmodule ExUtils.Maps do
 
   ## Options
 
-  - `:deep` - Perform conversion for keys in nested maps. Defaults to `false`.
+  - `:deep` - Control key conversion for nested maps. `:all` (or `true`)
+    traverses maps and nested lists. `:maps` traverses only maps.
+    `:disabled` (or `false`) converts only top-level keys and is the default.
   - `:drop` - Drop unconverted keys. Defaults to `false`.
-  - `:lists` - When `true`, also convert keys of maps inside lists. Only works
-    with `deep: true`. Defaults to `false`.
 
   Original, converted string keys are always dropped.
 
@@ -172,31 +172,21 @@ defmodule ExUtils.Maps do
   %{a: 1}
   iex> ExUtils.Maps.atomize_keys(map, :all, deep: true)
   %{a: 1, b: %{c: 3, d: 4}}
+
+  iex> ExUtils.Maps.atomize_keys(%{"items" => [%{"sku" => "A1"}]}, :all, deep: :all)
+  %{items: [%{sku: "A1"}]}
   ```
   """
   @spec atomize_keys(map(), :all | [atom()], Keyword.t()) :: map()
   def atomize_keys(%{} = map, keys, opts \\ []) when keys == :all or is_list(keys) do
     all? = keys == :all
-    deep? = Keyword.get(opts, :deep, false)
     drop? = Keyword.get(opts, :drop, false)
-    lists? = Keyword.get(opts, :lists, false)
+    deep = get_deep_opt(opts)
     string_keys = (all? && []) || Enum.map(keys, &to_string/1)
 
     map
     |> Enum.map(fn {key, value} ->
-      value =
-        cond do
-          deep? and is_map(value) and not is_struct(value) ->
-            atomize_keys(value, keys, opts)
-
-          deep? and lists? and is_list(value) ->
-            Enum.map(value, fn item ->
-              if is_map(item) and not is_struct(item), do: atomize_keys(item, keys, opts), else: item
-            end)
-
-          true ->
-            value
-        end
+      value = convert_nested(value, deep, &atomize_keys(&1, keys, opts))
 
       cond do
         all? and is_atom(key) -> {key, value}
@@ -221,10 +211,10 @@ defmodule ExUtils.Maps do
 
   ## Options
 
-  - `:deep` - Perform conversion for keys in nested maps. Defaults to `false`.
+  - `:deep` - Control key conversion for nested maps. `:all` (or `true`)
+    traverses maps and nested lists. `:maps` traverses only maps.
+    `:disabled` (or `false`) converts only top-level keys and is the default.
   - `:drop` - Drop unconverted keys. Defaults to `false`.
-  - `:lists` - When `true`, also convert keys of maps inside lists. Only works
-    with `deep: true`. Defaults to `false`.
 
   Original, converted atom keys are always dropped.
 
@@ -242,31 +232,21 @@ defmodule ExUtils.Maps do
   %{"a" => 1}
   iex> ExUtils.Maps.stringify_keys(map, :all, deep: true)
   %{"a" => 1, "b" => %{"c" => 3, "d" => 4}}
+
+  iex> ExUtils.Maps.stringify_keys(%{items: [%{sku: "A1"}]}, :all, deep: :all)
+  %{"items" => [%{"sku" => "A1"}]}
   ```
   """
   @spec stringify_keys(map(), :all | [atom()], Keyword.t()) :: map()
   def stringify_keys(%{} = map, keys, opts \\ []) when keys == :all or is_list(keys) do
     all? = keys == :all
-    deep? = Keyword.get(opts, :deep, false)
     drop? = Keyword.get(opts, :drop, false)
-    lists? = Keyword.get(opts, :lists, false)
+    deep = get_deep_opt(opts)
     string_keys = (all? && []) || Enum.map(keys, &to_string/1)
 
     map
     |> Enum.map(fn {key, value} ->
-      value =
-        cond do
-          deep? and is_map(value) and not is_struct(value) ->
-            stringify_keys(value, keys, opts)
-
-          deep? and lists? and is_list(value) ->
-            Enum.map(value, fn item ->
-              if is_map(item) and not is_struct(item), do: stringify_keys(item, keys, opts), else: item
-            end)
-
-          true ->
-            value
-        end
+      value = convert_nested(value, deep, &stringify_keys(&1, keys, opts))
 
       cond do
         all? and is_binary(key) -> {key, value}
@@ -338,4 +318,19 @@ defmodule ExUtils.Maps do
       Map.put(map, key, value)
     end
   end
+
+  # Private
+  # -------
+
+  defp get_deep_opt(opts) do
+    case Keyword.get(opts, :deep, :disabled) do
+      opt when opt in [:all, :maps, :disabled] -> opt
+      true -> :all
+      false -> :disabled
+    end
+  end
+
+  defp convert_nested(%{} = map, deep, fun) when deep in [:all, :maps] and not is_struct(map), do: fun.(map)
+  defp convert_nested(list, :all, fun) when is_list(list), do: Enum.map(list, &convert_nested(&1, :all, fun))
+  defp convert_nested(value, _deep, _fun), do: value
 end
