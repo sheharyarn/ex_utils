@@ -11,9 +11,13 @@ defmodule ExUtils.Tests.Names do
     end
 
     test "pads missing parts with nil" do
-      assert parts(nil) == [nil, nil]
+      assert parts("") == [nil, nil]
       assert parts("Ada", count: 3) == ["Ada", nil, nil]
       assert parts("Ada Byron Lovelace", count: 4) == ["Ada", "Byron", nil, "Lovelace"]
+    end
+
+    test "raises when the count is less than two" do
+      assert_raise ArgumentError, fn -> parts("Ada", count: 1) end
     end
   end
 

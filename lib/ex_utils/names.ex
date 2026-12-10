@@ -24,25 +24,25 @@ defmodule ExUtils.Names do
   ```
   """
   @doc since: "Unreleased"
-  @spec parts(String.t() | nil, Keyword.t()) :: [String.t() | nil]
-  def parts(name, opts \\ []) when is_binary(name) or is_nil(name) do
+  @spec parts(String.t(), Keyword.t()) :: [String.t() | nil]
+  def parts(name, opts \\ []) when is_binary(name) do
     count = Keyword.get(opts, :count, 2)
 
-    if is_integer(count) and count >= 2 do
-      words = split(name)
-      word_count = length(words)
-      padding = List.duplicate(nil, max(count - word_count, 0))
-
-      case words do
-        [_, _ | _] ->
-          {leading, remaining} = Enum.split(words, min(count, word_count) - 1)
-          leading ++ padding ++ [Enum.join(remaining, " ")]
-
-        _ ->
-          words ++ padding
-      end
-    else
+    unless is_integer(count) and count >= 2 do
       raise ArgumentError, ":count must be an integer greater or equal than 2"
+    end
+
+    words = String.split(name)
+    word_count = length(words)
+    padding = List.duplicate(nil, max(count - word_count, 0))
+
+    case words do
+      [_, _ | _] ->
+        {leading, remaining} = Enum.split(words, min(count, word_count) - 1)
+        leading ++ padding ++ [Enum.join(remaining, " ")]
+
+      _ ->
+        words ++ padding
     end
   end
 
@@ -59,9 +59,6 @@ defmodule ExUtils.Names do
   ```
   """
   @doc since: "Unreleased"
-  @spec first_name(String.t() | nil) :: String.t() | nil
-  def first_name(name), do: name |> split() |> List.first()
-
-  defp split(nil), do: []
-  defp split(name), do: String.split(name)
+  @spec first_name(String.t()) :: String.t() | nil
+  def first_name(name) when is_binary(name), do: name |> String.split() |> List.first()
 end
