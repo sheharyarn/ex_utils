@@ -13,7 +13,8 @@ defmodule ExUtils.Emails do
   @doc """
   Returns the local part of a valid email address.
 
-  If the input is not a valid email, returns `nil`.
+  If the input is not a valid email, returns `nil`. For valid emails,
+  the username is always returned in lowercase.
 
   ## Examples
 
@@ -38,7 +39,8 @@ defmodule ExUtils.Emails do
   @doc """
   Returns the domain of a valid email address.
 
-  If the input is not a valid email, returns `nil`.
+  If the input is not a valid email, returns `nil`. For valid emails,
+  the domain is always returned in lowercase.
 
   ## Examples
 
@@ -79,6 +81,26 @@ defmodule ExUtils.Emails do
   def valid?(email) when is_binary(email), do: Regex.match?(@email, email)
 
   @doc """
+  Normalizes an email address.
+
+  This trims whitespace from an email address and converts it to lowercase.
+
+  ## Examples
+
+  ```elixir
+  iex> normalize("  Ada+Notes@EXAMPLE.COM  ")
+  "ada+notes@example.com"
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec normalize(String.t()) :: String.t()
+  def normalize(email) when is_binary(email) do
+    email
+    |> String.trim()
+    |> String.downcase()
+  end
+
+  @doc """
   Extracts all email addresses from a string and returns them in lowercase.
 
   ## Examples
@@ -93,10 +115,10 @@ defmodule ExUtils.Emails do
   def extract(text) when is_binary(text) do
     @extract
     |> Regex.scan(text, capture: :first)
-    |> Enum.map(fn [email] -> String.downcase(email) end)
+    |> Enum.map(fn [email] -> normalize(email) end)
   end
 
   defp split_address(email) do
-    if valid?(email), do: email |> String.downcase() |> String.split("@", parts: 2)
+    if valid?(email), do: email |> normalize() |> String.split("@", parts: 2)
   end
 end
