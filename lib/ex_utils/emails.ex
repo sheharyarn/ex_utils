@@ -75,6 +75,22 @@ defmodule ExUtils.Emails do
   def valid?(nil), do: false
   def valid?(email) when is_binary(email), do: Regex.match?(@email, email)
 
+  @doc """
+  Extracts all email addresses from a given string.
+
+  ## Examples
+
+  ```elixir
+  iex> extract("Contact <ada@example.com> or grace@example.org.")
+  ["ada@example.com", "grace@example.org"]
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec extract(String.t()) :: [String.t()]
+  def extract(text) when is_binary(text) do
+    @extract |> Regex.scan(text, capture: :first) |> List.flatten()
+  end
+
   defp split_address(email) do
     if valid?(email), do: String.split(email, "@", parts: 2)
   end
