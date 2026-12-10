@@ -18,15 +18,17 @@ defmodule ExUtils.Emails do
   ## Examples
 
   ```elixir
-  iex> username("ada+notes@example.com")
+  iex> username("grace@google.com")
+  "grace"
+  iex> username("Ada+Notes@EXAMPLE.COM")
   "ada+notes"
   iex> username("invalid")
   nil
   ```
   """
   @doc since: "Unreleased"
-  @spec username(String.t() | nil) :: String.t() | nil
-  def username(email) do
+  @spec username(String.t()) :: String.t() | nil
+  def username(email) when is_binary(email) do
     case split_address(email) do
       [username, _] -> username
       nil -> nil
@@ -41,15 +43,17 @@ defmodule ExUtils.Emails do
   ## Examples
 
   ```elixir
-  iex> domain("ada+notes@example.com")
+  iex> domain("grace@google.com")
+  "google.com"
+  iex> domain("Ada+Notes@Example.COM")
   "example.com"
   iex> domain("invalid")
   nil
   ```
   """
   @doc since: "Unreleased"
-  @spec domain(String.t() | nil) :: String.t() | nil
-  def domain(email) do
+  @spec domain(String.t()) :: String.t() | nil
+  def domain(email) when is_binary(email) do
     case split_address(email) do
       [_, domain] -> domain
       nil -> nil
@@ -64,34 +68,35 @@ defmodule ExUtils.Emails do
   ## Examples
 
   ```elixir
-  iex> valid?("ada+notes@example.com")
+  iex> valid?("ada+notes@EXAMPLE.COM")
   true
   iex> valid?("Ada <ada@example.com>")
   false
   ```
   """
   @doc since: "Unreleased"
-  @spec valid?(String.t() | nil) :: boolean()
-  def valid?(nil), do: false
+  @spec valid?(String.t()) :: boolean()
   def valid?(email) when is_binary(email), do: Regex.match?(@email, email)
 
   @doc """
-  Extracts all email addresses from a given string.
+  Extracts all email addresses from a string and returns them in lowercase.
 
   ## Examples
 
   ```elixir
-  iex> extract("Contact <ada@example.com> or grace@example.org.")
+  iex> extract("Contact <ADA@EXAMPLE.COM> or Grace@Example.ORG.")
   ["ada@example.com", "grace@example.org"]
   ```
   """
   @doc since: "Unreleased"
   @spec extract(String.t()) :: [String.t()]
   def extract(text) when is_binary(text) do
-    @extract |> Regex.scan(text, capture: :first) |> List.flatten()
+    @extract
+    |> Regex.scan(text, capture: :first)
+    |> Enum.map(fn [email] -> String.downcase(email) end)
   end
 
   defp split_address(email) do
-    if valid?(email), do: String.split(email, "@", parts: 2)
+    if valid?(email), do: email |> String.downcase() |> String.split("@", parts: 2)
   end
 end
