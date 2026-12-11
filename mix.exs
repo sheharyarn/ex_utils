@@ -93,7 +93,11 @@ defmodule ExUtils.MixProject do
         {"usage-rules.md", title: "Usage Rules for Agents"}
       ],
       skip_undefined_reference_warnings_on: ["CHANGELOG.md"],
-      groups_for_modules: [ExUtils: core_group_regex] ++ separated_groups
+      groups_for_modules: [ExUtils: core_group_regex] ++ separated_groups,
+      groups_for_docs: [
+        Guards: &(&1[:guard] == true),
+        Macros: &(&1[:kind] == :macro)
+      ]
     ]
   end
 
