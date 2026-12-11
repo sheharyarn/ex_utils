@@ -6,7 +6,7 @@ defmodule ExUtils.Emails do
   # WHATWG HTML email address syntax
   @local ~S"[a-z0-9.!#$%&'*+/=?^_`{|}~-]+"
   @label ~S"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
-  @address "#{@local}@#{@label}(?:\\.#{@label})*"
+  @address "#{@local}@#{@label}(?:\\.#{@label})+"
   @email ~r/\A#{@address}\z/i
   @extract ~r/(?<![a-z0-9_@.-])#{@address}(?![a-z0-9_@-]|\.[a-z0-9.-])/i
 
@@ -65,7 +65,8 @@ defmodule ExUtils.Emails do
   @doc """
   Checks if a given string is a valid email address.
 
-  This checks it against the [HTML email input syntax](https://html.spec.whatwg.org/multipage/input.html#e-mail-state-(type=email)).
+  This checks it against the [HTML email input syntax](https://html.spec.whatwg.org/multipage/input.html#e-mail-state-(type=email)),
+  with additional checks for ensuring that it has at least a second-level domain.
 
   ## Examples
 
@@ -73,6 +74,8 @@ defmodule ExUtils.Emails do
   iex> valid?("ada+notes@EXAMPLE.COM")
   true
   iex> valid?("Ada <ada@example.com>")
+  false
+  iex> valid?("ada@localhost")
   false
   ```
   """
@@ -103,11 +106,16 @@ defmodule ExUtils.Emails do
   @doc """
   Extracts all email addresses from a string and returns them in lowercase.
 
+  Only addresses with a second-level domain are extracted, and emails with
+  a single label for a domain are ignored.
+
   ## Examples
 
   ```elixir
   iex> extract("Contact <ADA@EXAMPLE.COM> or Grace@Example.ORG.")
   ["ada@example.com", "grace@example.org"]
+  iex> extract("user@localhost")
+  []
   ```
   """
   @doc since: "Unreleased"
