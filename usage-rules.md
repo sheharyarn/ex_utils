@@ -43,6 +43,15 @@ Set `config :ex_utils, otp_app: :your_app` before using these helpers.
 - `read_from_priv!/1` — Read a file from `priv`.
 
 
+### `ExUtils.Emails`
+
+- `username/1` — Get the username part of an email.
+- `domain/1` — Get the domain part of an email.
+- `valid?/1` — Check if a string is a valid email address.
+- `normalize/1` — Trim and lowercase an email address.
+- `extract/1` — Extract all email addresses from a string.
+
+
 ### `ExUtils.Files`
 
 - `format_size/1`, `format_size/2` — Format bytes as a readable size.
@@ -57,6 +66,13 @@ Set `config :ex_utils, otp_app: :your_app` before using these helpers.
 
 - `compact/1` — Remove nil values.
 - `replace/2`, `replace/3` — Replace items by key.
+
+
+### `ExUtils.Names`
+
+- `parts/2` — Get a list of all parts of a name.
+- `first_name/1` — Get the first part of a name.
+- `last_name/1` — Get the last part of a name.
 
 
 ### `ExUtils.Maps`

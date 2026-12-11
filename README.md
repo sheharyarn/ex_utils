@@ -70,9 +70,11 @@ all docs at on [HexDocs][docs] for the complete API.
 | Module |
 | --- |
 | [`ExUtils.Configs`][docs-configs] |
+| [`ExUtils.Emails`][docs-emails] |
 | [`ExUtils.Files`][docs-files] |
 | [`ExUtils.Keywords`][docs-keywords] |
 | [`ExUtils.Lists`][docs-lists] |
+| [`ExUtils.Names`][docs-names] |
 | [`ExUtils.Maps`][docs-maps] |
 | [`ExUtils.Numbers`][docs-numbers] |
 | [`ExUtils.Random`][docs-random] |
@@ -122,11 +124,13 @@ This package is available as open source under the terms of the [MIT License][li
 
   [docs]:                   https://hexdocs.pm/ex_utils/ExUtils.html
   [docs-configs]:           https://hexdocs.pm/ex_utils/ExUtils.Configs.html
+  [docs-emails]:            https://hexdocs.pm/ex_utils/ExUtils.Emails.html
   [docs-ecto-changesets]:   https://hexdocs.pm/ex_utils/ExUtils.Ecto.Changesets.html
   [docs-ecto-fragments]:    https://hexdocs.pm/ex_utils/ExUtils.Ecto.Fragments.html
   [docs-files]:             https://hexdocs.pm/ex_utils/ExUtils.Files.html
   [docs-keywords]:          https://hexdocs.pm/ex_utils/ExUtils.Keywords.html
   [docs-lists]:             https://hexdocs.pm/ex_utils/ExUtils.Lists.html
+  [docs-names]:             https://hexdocs.pm/ex_utils/ExUtils.Names.html
   [docs-maps]:              https://hexdocs.pm/ex_utils/ExUtils.Maps.html
   [docs-modules]:           https://hexdocs.pm/ex_utils/ExUtils.Modules.html
   [docs-modules-extend]:    https://hexdocs.pm/ex_utils/ExUtils.Modules.Extend.html
