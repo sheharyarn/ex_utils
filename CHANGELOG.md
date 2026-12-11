@@ -6,10 +6,14 @@ Changelog
 Unreleased
 ----------
 
-- [Fix] Link forwarded macros and guards to their source docs, just like delegated functions.
-- [Fix] Use the default blank values when the consuming app leaves `:blanks` unset.
 - [Breaking] `deep: true` now converts keys in maps inside lists in `Maps.atomize_keys/3` and `stringify_keys/3`.
   Use `deep: :maps` to keep the previous behavior.
+- [Fix] Link forwarded macros and guards to their source docs, just like delegated functions.
+- [Fix] Use the default blank values when the consuming app leaves `:blanks` unset.
+- [New] Add new `ExUtils.Emails` module.
+- [New] Add new `ExUtils.Names` module.
+- [New] Preserve guard and macro metadata when extending modules.
+- [Docs] Group guards and macros separately in the docs.
 
 
 
@@ -28,7 +32,7 @@ Unreleased
 
 - [New] Add support for macros and guards in `use ExUtils` and `ExUtils.Modules.Extend`.
 - [New] Publish the usage rules in HexDocs and link them from `llms.txt`.
-- [Chore] Link docs to the exact release tag on GitHub.
+- [Docs] Link docs to the exact release tag on GitHub.
 
 
 
