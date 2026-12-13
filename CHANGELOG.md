@@ -6,6 +6,8 @@ Changelog
 Unreleased
 ----------
 
+- [New] Add `ExUtils.Ecto.Changesets.validate_email/3`.
+
 
 
 

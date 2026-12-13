@@ -170,6 +170,7 @@ Available when Ecto is installed.
 
 - `put_new_change/3` — Set a change for a nil field.
 - `prevent_change/2`, `prevent_change/3` — Add an error when an already-set field changes.
+- `validate_email/2`, `validate_email/3` — Validate an email address in a changeset.
 - `changes_diff/1` — Return old and new values for changed fields.
 - `has_source?/1` — Check whether a changeset has a data source.
 - `embedded_schema?/1` — Check for an embedded schema changeset.

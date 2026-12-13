@@ -8,6 +8,7 @@ if ExUtils.Modules.exists?(Ecto) do
     """
 
     alias Ecto.Changeset
+    alias ExUtils.Emails
     alias ExUtils.Modules
     import Ecto.Changeset
 
@@ -88,6 +89,48 @@ if ExUtils.Modules.exists?(Ecto) do
           new_value == old_value -> []
           old_value in ignored_values -> []
           true -> [{field, error_message}]
+        end
+      end)
+    end
+
+    @doc """
+    Normalizes and validates a string email field.
+
+    The validation check is ignored on unchanged and nil field values. This uses
+    `ExUtils.Emails.normalize/1` and `ExUtils.Emails.valid?/1` internally to
+    perform normalization and validation.
+
+    ## Options
+
+    - `:message` - Set custom error message. Defaults to `"is not a valid email address"`.
+
+    ## Examples
+
+    ```elixir
+    iex> changeset = User.changeset(%User{}, %{email: "ada@example.com"})
+    iex> validate_email(changeset, :email).errors
+    []
+
+    iex> changeset = User.changeset(%User{}, %{email: "ada@localhost"})
+    iex> validate_email(changeset, :email).errors
+    [email: {"is not a valid email address", []}]
+    ```
+    """
+    @doc since: "Unreleased"
+    @spec validate_email(Changeset.t(), atom(), Keyword.t()) :: Changeset.t()
+    def validate_email(%Changeset{} = changeset, field, opts \\ []) when is_atom(field) do
+      message = Keyword.get(opts, :message, "is not a valid email address")
+
+      changeset
+      |> update_change(field, fn
+        value when is_binary(value) -> Emails.normalize(value)
+        value -> value
+      end)
+      |> validate_change(field, fn ^field, value ->
+        if is_binary(value) and Emails.valid?(value) do
+          []
+        else
+          [{field, message}]
         end
       end)
     end

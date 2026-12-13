@@ -111,6 +111,44 @@ defmodule ExUtils.Tests.Ecto.Changesets do
     end
   end
 
+  describe "validate_email/3" do
+    test "trims and lowercases the address before validating it" do
+      changeset = User.changeset(%User{}, %{email: "  Ada+Notes@Example.COM  "})
+      changeset = validate_email(changeset, :email)
+
+      assert changeset.valid?
+      assert changeset.changes.email == "ada+notes@example.com"
+    end
+
+    test "adds an error for an address without a second-level domain" do
+      changeset = User.changeset(%User{}, %{email: "ada@localhost"})
+      changeset = validate_email(changeset, :email)
+
+      refute changeset.valid?
+      assert changeset.errors == [email: {"is not a valid email address", []}]
+    end
+
+    test "uses a custom error message on the given field" do
+      changeset = Profile.changeset(%Profile{}, %{username: "ada"})
+      changeset = validate_email(changeset, :username, message: "must be an email")
+
+      assert changeset.errors == [username: {"must be an email", []}]
+    end
+
+    test "skips unchanged values" do
+      changeset = User.changeset(%User{email: "Invalid"}, %{})
+      assert validate_email(changeset, :email) == changeset
+    end
+
+    test "allows clearing an existing address" do
+      changeset = User.changeset(%User{email: "ada@example.com"}, %{email: nil})
+      changeset = validate_email(changeset, :email)
+
+      assert changeset.valid?
+      assert changeset.changes.email == nil
+    end
+  end
+
   describe "changes_diff/1" do
     test "returns previous values and new changes" do
       changeset = User.changeset(%User{name: "Ada"}, %{name: "Grace", email: "g@example.com"})
