@@ -6,6 +6,12 @@ Changelog
 Unreleased
 ----------
 
+
+
+
+[v3.1.0] - 2026-12-13
+---------------------
+
 - [Breaking] `deep: true` now converts keys in maps inside lists in `Maps.atomize_keys/3` and `stringify_keys/3`.
   Use `deep: :maps` to keep the previous behavior.
 - [Fix] Link forwarded macros and guards to their source docs, just like delegated functions.

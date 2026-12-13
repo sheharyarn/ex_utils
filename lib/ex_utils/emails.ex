@@ -27,7 +27,7 @@ defmodule ExUtils.Emails do
   nil
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.1.0"
   @spec username(String.t()) :: String.t() | nil
   def username(email) when is_binary(email) do
     case split_address(email) do
@@ -53,7 +53,7 @@ defmodule ExUtils.Emails do
   nil
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.1.0"
   @spec domain(String.t()) :: String.t() | nil
   def domain(email) when is_binary(email) do
     case split_address(email) do
@@ -79,7 +79,7 @@ defmodule ExUtils.Emails do
   false
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.1.0"
   @spec valid?(String.t()) :: boolean()
   def valid?(email) when is_binary(email), do: Regex.match?(@email, email)
 
@@ -95,7 +95,7 @@ defmodule ExUtils.Emails do
   "ada+notes@example.com"
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.1.0"
   @spec normalize(String.t()) :: String.t()
   def normalize(email) when is_binary(email) do
     email
@@ -118,7 +118,7 @@ defmodule ExUtils.Emails do
   []
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.1.0"
   @spec extract(String.t()) :: [String.t()]
   def extract(text) when is_binary(text) do
     @extract

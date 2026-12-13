@@ -23,7 +23,7 @@ defmodule ExUtils.Names do
   ["Ada", nil, "Byron"]
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.1.0"
   @spec parts(String.t(), Keyword.t()) :: [String.t() | nil]
   def parts(name, opts \\ []) when is_binary(name) do
     count = Keyword.get(opts, :count, 2)
@@ -58,7 +58,7 @@ defmodule ExUtils.Names do
   "Ada"
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.1.0"
   @spec first_name(String.t()) :: String.t() | nil
   def first_name(name) when is_binary(name), do: name |> String.split() |> List.first()
 
@@ -77,7 +77,7 @@ defmodule ExUtils.Names do
   nil
   ```
   """
-  @doc since: "Unreleased"
+  @doc since: "3.1.0"
   @spec last_name(String.t()) :: String.t() | nil
   def last_name(name) when is_binary(name) do
     case String.split(name) do

@@ -3,7 +3,7 @@ defmodule ExUtils.MixProject do
 
   @app :ex_utils
   @name "ExUtils"
-  @version "3.0.0"
+  @version "3.1.0"
   @github "https://github.com/sheharyarn/#{@app}"
 
   def project do
