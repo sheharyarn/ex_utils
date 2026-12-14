@@ -137,6 +137,8 @@ Add `ExUtils.Runner` to your supervision tree before using this.
 
 - `blank?/1` — Check if a string is blank.
 - `present?/1` — Check if a string is present.
+- `uppercase?/1`, `uppercase?/2` — Check if a string is uppercase.
+- `lowercase?/1`, `lowercase?/2` — Check if a string is lowercase.
 - `trim/1` — Trim whitespace while preserving nils.
 - `truncate/2`, `truncate/3` — Limit a string's length.
 

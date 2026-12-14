@@ -7,6 +7,7 @@ Unreleased
 ----------
 
 - [New] Add `ExUtils.Ecto.Changesets.validate_email/3`.
+- [New] Add `ExUtils.Strings.uppercase?/2` and `lowercase?/2`.
 
 
 
