@@ -50,6 +50,116 @@ defmodule ExUtils.Strings do
   def present?(string), do: not blank?(string)
 
   @doc """
+  Checks if a given string is uppercase.
+
+  By default, characters without case (such as numbers, whitespace and
+  punctuation) are ignored and are considered both uppercase and
+  lowercase.
+
+  ## Options
+
+  - `:mode` - Use `:unicode` or `:ascii` to check Unicode or ASCII letters.
+    Defaults to `:unicode`.
+  - `:strict` - When `true`, the string must consist entirely of uppercase
+    characters for the given mode, i.e. characters without case cannot be
+    present. Defaults to `false`.
+
+  ## Examples
+
+  ```elixir
+  iex> uppercase?("HELLO")
+  true
+  iex> uppercase?("Hello")
+  false
+  iex> uppercase?("A123")
+  true
+  iex> uppercase?("123")
+  true
+  iex> uppercase?("123", strict: true)
+  false
+  iex> uppercase?("HELLO!", strict: true)
+  false
+  iex> uppercase?("HéLLO", mode: :ascii)
+  true
+  iex> uppercase?("HéLLO", mode: :ascii, strict: true)
+  false
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec uppercase?(String.t(), Keyword.t()) :: boolean()
+  def uppercase?(string, opts \\ []) when is_binary(string) do
+    case case_options(opts) do
+      {:unicode, false} -> string == String.upcase(string, :default)
+      {:ascii, false} -> string == String.upcase(string, :ascii)
+      {:unicode, true} -> Regex.match?(~r/\A\p{Lu}+\z/u, string)
+      {:ascii, true} -> Regex.match?(~r/\A[A-Z]+\z/, string)
+    end
+  end
+
+  @doc """
+  Checks if a given string is lowercase.
+
+  By default, characters without case (such as numbers, whitespace and
+  punctuation) are ignored and are considered both uppercase and
+  lowercase.
+
+  ## Options
+
+  - `:mode` - Use `:unicode` or `:ascii` to check Unicode or ASCII letters.
+    Defaults to `:unicode`.
+  - `:strict` - When `true`, the string must consist entirely of lowercase
+    characters for the given mode, i.e. characters without case cannot be
+    present. Defaults to `false`.
+
+  ## Examples
+
+  ```elixir
+  iex> lowercase?("hello!")
+  true
+  iex> lowercase?("Hello")
+  false
+  iex> lowercase?("a123")
+  true
+  iex> lowercase?("123")
+  true
+  iex> lowercase?("123", strict: true)
+  false
+  iex> lowercase?("hello!", strict: true)
+  false
+  iex> lowercase?("hÉllo", mode: :ascii)
+  true
+  iex> lowercase?("hÉllo", mode: :ascii, strict: true)
+  false
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec lowercase?(String.t(), Keyword.t()) :: boolean()
+  def lowercase?(string, opts \\ []) when is_binary(string) do
+    case case_options(opts) do
+      {:unicode, false} -> string == String.downcase(string, :default)
+      {:ascii, false} -> string == String.downcase(string, :ascii)
+      {:unicode, true} -> Regex.match?(~r/\A\p{Ll}+\z/u, string)
+      {:ascii, true} -> Regex.match?(~r/\A[a-z]+\z/, string)
+    end
+  end
+
+  defp case_options(opts) do
+    strict = Keyword.get(opts, :strict, false)
+    mode = Keyword.get(opts, :mode, :unicode)
+
+    cond do
+      not is_boolean(strict) ->
+        raise(ArgumentError, ":strict must be a boolean")
+
+      mode not in [:unicode, :ascii] ->
+        raise(ArgumentError, ":mode must be :unicode or :ascii")
+
+      true ->
+        {mode, strict}
+    end
+  end
+
+  @doc """
   Trims leading and trailing whitespace.
 
   This is the same as `String.trim/1` but also handles `nil` inputs,

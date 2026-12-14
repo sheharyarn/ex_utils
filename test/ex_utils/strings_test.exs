@@ -30,6 +30,102 @@ defmodule ExUtils.Tests.Strings do
     end
   end
 
+  describe "uppercase?/2" do
+    test "checks Unicode letters by default" do
+      assert uppercase?("É", mode: :unicode)
+      assert uppercase?("É", mode: :unicode, strict: true)
+      assert uppercase?("É")
+    end
+
+    test "returns true for uppercase letters mixed with numbers and punctuation" do
+      assert uppercase?("ÉCOLE 42!")
+    end
+
+    test "returns false for lowercase and mixed-case strings" do
+      refute uppercase?("école")
+      refute uppercase?("École")
+    end
+
+    test "accepts strings without cased characters unless strict mode is enabled" do
+      for string <- ["", "123", " 42! ", "東京"] do
+        assert uppercase?(string)
+        assert uppercase?(string, mode: :ascii)
+        refute uppercase?(string, strict: true)
+        refute uppercase?(string, mode: :ascii, strict: true)
+      end
+    end
+
+    test "checks only ASCII letters in ASCII mode" do
+      refute uppercase?("ABCé")
+      assert uppercase?("ABCé", mode: :ascii)
+      assert uppercase?("É", mode: :ascii)
+    end
+
+    test "requires every character to be an uppercase letter in strict mode" do
+      assert uppercase?("ÉABC", strict: true)
+      refute uppercase?("ABC 42", strict: true)
+    end
+
+    test "accepts only uppercase ASCII letters in strict ASCII mode" do
+      assert uppercase?("ABC", mode: :ascii, strict: true)
+      refute uppercase?("ÉABC", mode: :ascii, strict: true)
+      refute uppercase?("ABC!", mode: :ascii, strict: true)
+    end
+
+    test "raises for invalid options" do
+      assert_raise ArgumentError, fn -> uppercase?("ABC", mode: :unknown) end
+      assert_raise ArgumentError, fn -> uppercase?("ABC", strict: :invalid) end
+    end
+  end
+
+  describe "lowercase?/2" do
+    test "checks Unicode letters by default" do
+      assert lowercase?("é", mode: :unicode)
+      assert lowercase?("é", mode: :unicode, strict: true)
+      assert lowercase?("é")
+    end
+
+    test "returns true for lowercase letters mixed with numbers and punctuation" do
+      assert lowercase?("école 42!")
+    end
+
+    test "returns false for uppercase and mixed-case strings" do
+      refute lowercase?("ÉCOLE")
+      refute lowercase?("École")
+    end
+
+    test "accepts strings without cased characters unless strict mode is enabled" do
+      for string <- ["", "123", " 42! ", "東京"] do
+        assert lowercase?(string)
+        assert lowercase?(string, mode: :ascii)
+        refute lowercase?(string, strict: true)
+        refute lowercase?(string, mode: :ascii, strict: true)
+      end
+    end
+
+    test "checks only ASCII letters in ASCII mode" do
+      refute lowercase?("abcÉ")
+      assert lowercase?("abcÉ", mode: :ascii)
+      assert lowercase?("é", mode: :ascii)
+    end
+
+    test "requires every character to be a lowercase letter in strict mode" do
+      assert lowercase?("éabc", strict: true)
+      refute lowercase?("abc 42", strict: true)
+    end
+
+    test "accepts only lowercase ASCII letters in strict ASCII mode" do
+      assert lowercase?("abc", mode: :ascii, strict: true)
+      refute lowercase?("éabc", mode: :ascii, strict: true)
+      refute lowercase?("abc!", mode: :ascii, strict: true)
+    end
+
+    test "raises for invalid options" do
+      assert_raise ArgumentError, fn -> lowercase?("abc", mode: :unknown) end
+      assert_raise ArgumentError, fn -> lowercase?("abc", strict: :invalid) end
+    end
+  end
+
   describe "trim/1" do
     test "trims whitespace and preserves nil" do
       assert trim(" \t hello \n") == "hello"
