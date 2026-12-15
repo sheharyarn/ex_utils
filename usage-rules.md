@@ -89,6 +89,7 @@ Set `config :ex_utils, otp_app: :your_app` before using these helpers.
 ### `ExUtils.Modules`
 
 - `name/1` — Get the module name without `Elixir.`.
+- `short_name/1`, `short_name/2` — Get a shortened module name.
 - `exists?/1` — Check whether a module can be loaded.
 - `functions/1` — List public functions by name and arity.
 - `has_function?/2` — Check whether a module exports a function.

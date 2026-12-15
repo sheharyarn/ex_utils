@@ -49,4 +49,26 @@ defmodule ExUtils.Tests.Modules do
       assert name(Another.Module) == "Another.Module"
     end
   end
+
+  describe "short_name/2" do
+    test "returns the last part of the module name by default" do
+      assert short_name(Map) == "Map"
+      assert short_name(Animal) == "Animal"
+    end
+
+    test "returns the last parts in namespace order" do
+      assert short_name(Animal, max_parts: 1) == "Animal"
+      assert short_name(Animal, max_parts: 3) == "Tests.Modules.Animal"
+    end
+
+    test "returns the full name when the limit exceeds the number of parts" do
+      assert short_name(MyApp.User, max_parts: 3) == "MyApp.User"
+    end
+
+    test "raises unless the limit is a positive integer" do
+      assert_raise ArgumentError, fn -> short_name(Animal, max_parts: 0) end
+      assert_raise ArgumentError, fn -> short_name(Animal, max_parts: -1) end
+      assert_raise ArgumentError, fn -> short_name(Animal, max_parts: 1.5) end
+    end
+  end
 end

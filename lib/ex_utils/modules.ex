@@ -23,6 +23,42 @@ defmodule ExUtils.Modules do
   end
 
   @doc """
+  Returns a module's short name.
+
+  By default, this returns the last part of a module's full namespace.
+
+  ## Options
+
+  - `:max_parts` - Maximum number of parts to return, starting from the end
+    of the module's name. Defaults to `1`.
+
+  ## Examples
+
+  ```elixir
+  iex> ExUtils.Modules.short_name(MyApp.Accounts.User)
+  "User"
+  iex> ExUtils.Modules.short_name(MyApp.Accounts.User, max_parts: 2)
+  "Accounts.User"
+  iex> ExUtils.Modules.short_name(MyApp.Accounts.User, max_parts: 5)
+  "MyApp.Accounts.User"
+  ```
+  """
+  @doc since: "Unreleased"
+  @spec short_name(module(), Keyword.t()) :: String.t()
+  def short_name(module, opts \\ []) do
+    max_parts = Keyword.get(opts, :max_parts, 1)
+
+    unless is_integer(max_parts) and max_parts > 0 do
+      raise ArgumentError, ":max_parts must be a positive integer"
+    end
+
+    module
+    |> Module.split()
+    |> Enum.take(-max_parts)
+    |> Enum.join(".")
+  end
+
+  @doc """
   Check if a module exists and is compiled
 
   ## Example
